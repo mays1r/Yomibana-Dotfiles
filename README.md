@@ -8,15 +8,17 @@
 
 ## Попробовать в окне
 
-Открой терминал в корне проекта. Сначала установи [зависимости](docs/guide.md).
+Установи [зависимости](docs/guide.md), затем выполни в терминале графического сеанса следующие команды.
 
 ```sh
+git clone https://github.com/mays1r/Yomibana-Dotfiles.git
+cd Yomibana-Dotfiles
 sh install.sh --check
 sh install.sh
 ~/.local/bin/yomibana preview
 ```
 
-Для отдельного сеанса войди в свободный TTY и запусти `~/.local/bin/yomibana start`. Установщик работает без sudo. Все настройки лежат в `~/.config/yomibana/`. Текущий конфиг niri остаётся на месте.
+Для отдельного сеанса войди в свободный TTY и запусти `~/.local/bin/yomibana start`. Установщик работает без sudo. Конфигурация niri лежит в `~/.config/yomibana/`. Текущий конфиг niri остаётся на месте.
 
 | Клавиши | Действие |
 | --- | --- |
