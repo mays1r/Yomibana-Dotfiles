@@ -8,13 +8,23 @@ if [[ ${1:-} != serve ]]; then
     if ! [[ -x "$HOME/.local/bin/yomibana" ]]; then
         sh install.sh
     fi
-    if ! [[ -s "$state/password" ]]; then
-        python -c 'import secrets; print(secrets.token_urlsafe(6))' > "$state/password"
-    fi
     echo 'Пароль noVNC — выполни cat ~/.yomibana-demo/password'
     if curl --noproxy '*' -fsS http://127.0.0.1:6080/vnc.html >/dev/null 2>&1; then exit 0; fi
-    nohup bash .devcontainer/start.sh serve >"$state/log" 2>&1 </dev/null &
-    server=$!
+    # Codespaces closes its lifecycle terminal after postStartCommand.
+    # Drop the controlling terminal, process group and inherited descriptors.
+    server=$(python - "$state/log" <<'PYTHON'
+import subprocess
+import sys
+
+with open(sys.argv[1], "ab") as log:
+    worker = subprocess.Popen(
+        ["bash", ".devcontainer/start.sh", "serve"],
+        stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
+        close_fds=True, start_new_session=True,
+    )
+print(worker.pid)
+PYTHON
+    )
     for _ in {1..60}; do
         if curl --noproxy '*' -fsS http://127.0.0.1:6080/vnc.html >/dev/null 2>&1; then exit 0; fi
         kill -0 "$server" 2>/dev/null || break
@@ -25,7 +35,8 @@ if [[ ${1:-} != serve ]]; then
 fi
 exec 9>"$state/lock"
 flock -n 9 || { echo "Already starting" >&2; exit 1; }
-# Prevent stale locks after a supervisor exits.
+# Rotate the password only after acquiring the exclusive session lock.
+python -c 'import secrets; print(secrets.token_urlsafe(6))' > "$state/password"
 export XDG_RUNTIME_DIR="$state/runtime" DISPLAY=:97 LIBGL_ALWAYS_SOFTWARE=1
 unset WAYLAND_DISPLAY NIRI_SOCKET DBUS_SESSION_BUS_ADDRESS
 mkdir -p "$XDG_RUNTIME_DIR"
