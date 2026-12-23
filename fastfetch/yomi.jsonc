@@ -1,0 +1,14 @@
+{
+    "display": { "separator": "  ", "color": { "keys": "magenta", "title": "cyan" }},
+    "modules": [
+        "title", "separator",
+        {"type":"os","key":"Система"},
+        {"type":"kernel","key":"Ядро"},
+        {"type":"wm","key":"Окна"},
+        {"type":"terminal","key":"Терминал"},
+        {"type":"uptime","key":"Сеанс"},
+        {"type":"memory","key":"Память"},
+        {"type":"battery","key":"Батарея"},
+        "break", {"type":"colors","symbol":"circle"}
+    ]
+}
