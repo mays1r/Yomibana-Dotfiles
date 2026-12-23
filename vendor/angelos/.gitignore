@@ -1,0 +1,51 @@
+# Secrets / junk
+/.config/quickshell/angelos/owner/
+/.config/angelos/
+*.qslog
+.qmlls.ini
+*.bak.*
+*.env
+*.key
+*.pem
+.cache/
+.local/state/
+__pycache__/
+*.pyc
+*.log
+*.AppImage
+
+# Never commit an accidental nested home/repository copy
+/home/
+home/
+
+# Personal application state and credentials
+.config/gh/hosts.yml
+.config/*/Cookies*
+.config/*/Login Data*
+.config/*/History*
+.config/*/Session Storage/
+.config/*/Local Storage/
+.config/Bitwarden/
+.local/share/keyrings/
+.local/share/nautilus/tags/
+.local/share/voxtype/models/
+
+# Heavy / optional fonts (install separately)
+.local/share/fonts/SF-Pro/
+.local/share/fonts/SF-Pro/**
+
+# Voxtype binaries (the .config/voxtype/ settings are tracked)
+/.local/bin/voxtype
+/.local/bin/voxtype.real
+
+# Media not part of rice
+Videos/
+Pictures/Screenshots/
+
+# The author's own tooling (Claude Code hooks with home paths, graphify cache, agent plans)
+/.claude/
+/graphify-out/
+/docs/superpowers/
+
+# graphify code-map cache (holds the owner home path)
+graphify-out/
