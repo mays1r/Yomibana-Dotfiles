@@ -80,7 +80,7 @@ Item {
                         }
                         SText {
                             width: parent.width
-                            text: Angel.demon ? "angelOS · ад правит" : "angelOS · Serpantinum"
+                            text: Angel.demon ? "Yomi · ад правит" : "Yomi · Serpantinum"
                             size: Serp.px(10)
                             dim: true
                         }

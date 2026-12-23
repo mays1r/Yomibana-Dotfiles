@@ -22,13 +22,13 @@ Item {
     Keys.onEnterPressed: picked()
 
     readonly property var names: ({
-            "classic": [I18n.t("Классика angelOS", "angelOS classic"), I18n.t("пиксельные окна Win98", "Win98 pixel windows")],
+            "classic": [I18n.t("Классика Yomi", "Yomi classic"), I18n.t("пиксельные окна Win98", "Win98 pixel windows")],
             "win10": ["Win10", I18n.t("классика с плитками Windows 10", "classic with Windows 10's tiles")],
             "desktop10": [I18n.t("Рабочий стол 10", "Desktop 10"), I18n.t("панель, окна и параметры", "taskbar, windows and settings")],
             "windose": ["Windose ♡", I18n.t("ОС из NEEDY GIRL OVERDOSE", "NEEDY GIRL OVERDOSE's OS")],
             "stream": [I18n.t("Стрим", "Stream"), I18n.t("как эфир Ame: LIVE и чат", "like Ame's stream: LIVE and chat")],
             "goldengate": ["Golden Gate", I18n.t("весь стол как macOS 27", "the whole desktop like macOS 27")],
-            "serp": ["Serpantinum", I18n.t("острова, док и темы — в стиле angelOS", "islands, a dock and themes, angelOS style")]  // serp-skin
+            "serp": ["Serpantinum", I18n.t("острова, док и темы — в стиле Yomi", "islands, a dock and themes, Yomi style")]  // serp-skin
         })
     implicitWidth: Theme.u * 92
     implicitHeight: pic.height + caption.implicitHeight + hint.implicitHeight + Theme.u * 12

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+if [[ -f "$HOME/.yomibana-pixel-v2" ]]; then exec python3 "$(dirname "$0")/yomi-update.py" "$@"; fi
 # angelOS: update the dotfiles this system was installed from (Settings → Updates).
 #
 #   dotfiles-update.sh --find                 print the repository path, if any

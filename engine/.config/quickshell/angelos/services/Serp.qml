@@ -122,7 +122,7 @@ Singleton {
         }
     }
     readonly property var angelPalette: ({
-            "name": "angelOS",
+            "name": "Yomi",
             "base": "#12101a", "mantle": "#0c0a12", "crust": "#07060b",
             "text": "#f1ecff", "subtext0": "#a79fc2", "subtext1": "#c9c2e0",
             "surface0": "#1d1a28", "surface1": "#272336", "surface2": "#322d44", "overlay0": "#5d5675",

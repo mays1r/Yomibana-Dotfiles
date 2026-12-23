@@ -5,6 +5,13 @@
 //   'y' accent3 (yellow)   'w' white highlight   'f' face / body
 //   'r' danger             '.' transparent
 const icons = {
+    yomi_search: ['..####...', '.#wwxo#..', '#wwxxoo#.', '#wxxxoo#.', '#xxoooo#.', '.#oooo#..', '..#####..', '......##.', '.......##'],
+    yomi_terminal: ['.#######.', '#ooooooo#', '#########', '#.......#', '#.o.....#', '#..o....#', '#.o.xxxx#', '#.......#', '#########'],
+    yomi_folder: ['.###.....', '#www####.', '#xxxxxxx#', '#########', '#ooooooo#', '#owoowoo#', '#oowwooo#', '#ooooooo#', '.#######.'],
+    yomi_image: ['#########', '#wwwwwww#', '#woowwww#', '#woowxww#', '#wwwxxxw#', '#wxwxxxx#', '#xxxoxxx#', '#xxoooxx#', '#########'],
+    yomi_gear: ['...###...', '.#.#o#.#.', '.#ooooo#.', '##o###o##', '#xo#w#ox#', '##o###o##', '.#ooooo#.', '.#.#o#.#.', '...###...'],
+    yomi_download: ['...###...', '...#o#...', '..##o##..', '.#ooooo#.', '..#ooo#..', '...#o#...', '.#..#..#.', '.#xxxxx#.', '.#######.'],
+
     camera: [
         "...###...",
         "#########",

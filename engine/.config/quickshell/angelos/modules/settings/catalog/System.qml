@@ -862,15 +862,15 @@ CatPage {
             textKind: "tiny"
             dim: true
             present: ffGroup.pick === "own"
-            text: I18n.t("Выше — «Компакт» для сравнения. Свой config.jsonc angelOS не трогает.", "Compact is above for comparison. angelOS never touches your own config.jsonc.")
+            text: I18n.t("Выше — «Компакт» для сравнения. Свой config.jsonc Yomi не трогает.", "Compact is above for comparison. Yomi never touches your own config.jsonc.")
         }
     }
     CatGroup {
         name: "angelos"
-        title: "angelOS"
+        title: "Yomi"
         icon: "heart"
         CatNote {
-            text: I18n.t("angelOS — пиксельная оболочка на Quickshell для niri. Конфиг: ", "angelOS is a pixel shell built with Quickshell for niri. Config: ") + Quickshell.shellDir + I18n.t(", настройки: ", ", settings: ") + Config.dir
+            text: I18n.t("Yomi — пиксельная оболочка на Quickshell для niri. Конфиг: ", "Yomi is a pixel shell built with Quickshell for niri. Config: ") + Quickshell.shellDir + I18n.t(", настройки: ", ", settings: ") + Config.dir
             dim: true
         }
         CatButton {
@@ -907,11 +907,11 @@ CatPage {
         Component.onCompleted: memProc.running = true
         readonly property string biggest: mem ? mem.helpers.slice(0, 4).map(h => h.name.replace(/\.py$/, "") + " " + Math.round(h.mb) + I18n.t(" МБ", " MB")).join(", ") : ""
         CatNote {
-            text: !memGroup.mem ? I18n.t("Считаю…", "Counting…") : I18n.t("Сейчас angelOS занимает ", "angelOS holds ") + (memGroup.mem.shellMB + memGroup.mem.helpersMB) + I18n.t(" МБ: сама оболочка ", " MB now: the shell itself ") + memGroup.mem.shellMB + I18n.t(" МБ и её помощники ", " MB and its helpers ") + memGroup.mem.helpersMB + I18n.t(" МБ (больше всех — ", " MB (the biggest: ") + memGroup.biggest + ")."
+            text: !memGroup.mem ? I18n.t("Считаю…", "Counting…") : I18n.t("Сейчас Yomi занимает ", "Yomi holds ") + (memGroup.mem.shellMB + memGroup.mem.helpersMB) + I18n.t(" МБ: сама оболочка ", " MB now: the shell itself ") + memGroup.mem.shellMB + I18n.t(" МБ и её помощники ", " MB and its helpers ") + memGroup.mem.helpersMB + I18n.t(" МБ (больше всех — ", " MB (the biggest: ") + memGroup.biggest + ")."
         }
         CatNote {
             dim: true
-            text: I18n.t("Почему столько. Оболочка рисует всё сама и держит наготове, чтобы открывалось сразу: обои-сцены — слои картинки, свет и волны под музыку — на каждом мониторе (больше всего, около 150 МБ на экран), панель, Нимб, меню и окна angelOS. Ещё около 250 МБ — сам Qt и видеодрайвер, они есть у любой такой оболочки. Помощники — маленькие программы для звука, ритма, повтора игр и устройств, по 5–20 МБ; запись повтора держит в памяти последние секунды видео. Ночные слои обоев грузятся только ночью.", "Why so much. The shell draws everything itself and keeps it ready to open at once: the scene wallpapers — the picture's layers, the light and the waves with the music — on every monitor (the most, about 150 MB a screen), the bar, the Halo, the menus and angelOS's windows. Another 250 MB or so is Qt itself and the graphics driver, as with any such shell. The helpers are small programs for the sound, the rhythm, the game replay and the devices, 5–20 MB each; the replay keeps its last seconds of video in memory. The wallpaper's night layers load only at night.")
+            text: I18n.t("Почему столько. Оболочка рисует всё сама и держит наготове, чтобы открывалось сразу: обои-сцены — слои картинки, свет и волны под музыку — на каждом мониторе (больше всего, около 150 МБ на экран), панель, Нимб, меню и окна Yomi. Ещё около 250 МБ — сам Qt и видеодрайвер, они есть у любой такой оболочки. Помощники — маленькие программы для звука, ритма, повтора игр и устройств, по 5–20 МБ; запись повтора держит в памяти последние секунды видео. Ночные слои обоев грузятся только ночью.", "Why so much. The shell draws everything itself and keeps it ready to open at once: the scene wallpapers — the picture's layers, the light and the waves with the music — on every monitor (the most, about 150 MB a screen), the bar, the Halo, the menus and Yomi's windows. Another 250 MB or so is Qt itself and the graphics driver, as with any such shell. The helpers are small programs for the sound, the rhythm, the game replay and the devices, 5–20 MB each; the replay keeps its last seconds of video in memory. The wallpaper's night layers load only at night.")
         }
         CatButton {
             text: I18n.t("Пересчитать", "Count again")
@@ -1187,12 +1187,12 @@ CatPage {
         present: !Config.game.enabled || Theme.desktop10
         CatNote {
             present: Theme.desktop10
-            text: I18n.t("В теме Windows 10 игра приостановлена. Прогресс сохранён и продолжится в оригинальной теме angelOS.", "The game is paused in the Windows 10 theme. Progress is saved and continues in the original angelOS theme.")
+            text: I18n.t("В теме Windows 10 игра приостановлена. Прогресс сохранён и продолжится в оригинальной теме Yomi.", "The game is paused in the Windows 10 theme. Progress is saved and continues in the original Yomi theme.")
         }
         CatButton {
             present: !Config.game.enabled && !Theme.desktop10
             label: I18n.t("Игра выключена", "The game is off")
-            hint: I18n.t("angelOS без ангела, демоницы и новеллы. Включишь — ангел снова в углу.", "angelOS without the angel, the demon or the novel. Switch it on and she's back.")
+            hint: I18n.t("Yomi без ангела, демоницы и новеллы. Включишь — ангел снова в углу.", "Yomi without the angel, the demon or the novel. Switch it on and she's back.")
             icon: "heart"
             accent: true
             text: I18n.t("Включить игру", "Turn the game on")

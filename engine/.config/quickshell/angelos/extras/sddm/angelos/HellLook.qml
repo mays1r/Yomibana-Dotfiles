@@ -101,7 +101,7 @@ Item {
         spacing: root.u * 2
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: "angelOS"
+            text: "Yomi"
             color: root.ember
             style: Text.Raised
             styleColor: root.blood

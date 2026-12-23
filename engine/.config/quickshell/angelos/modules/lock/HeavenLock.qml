@@ -294,7 +294,7 @@ Item {
         anchors.rightMargin: Theme.u * 12
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.u * 8
-        text: "angelOS · " + I18n.t("сервер: Небеса", "server: Heaven") + " · " + I18n.t("день ", "day ") + LockStream.days
+        text: "Yomi · " + I18n.t("сервер: Небеса", "server: Heaven") + " · " + I18n.t("день ", "day ") + LockStream.days
         color: "#ffffff"
         style: Text.Outline
         styleColor: root.outline
@@ -519,11 +519,11 @@ Item {
         const out = [];
         out.push(Updates.available ? {
             "icon": "download",
-            "title": I18n.t("Обновление angelOS", "angelOS update"),
+            "title": I18n.t("Обновление Yomi", "Yomi update"),
             "text": I18n.t("доступно: %1 изм. — Настройки → Обновления", "available: %1 changes — Settings → Updates").arg(Updates.behind)
         } : {
             "icon": "check",
-            "title": I18n.t("angelOS обновлён", "angelOS is up to date"),
+            "title": I18n.t("Yomi обновлён", "Yomi is up to date"),
             "text": I18n.t("последняя версия", "the latest version")
         });
         const apps = LockStream.notified.filter((a, i, all) => all.indexOf(a) === i);

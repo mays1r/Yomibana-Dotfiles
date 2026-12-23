@@ -26,7 +26,7 @@ Item {
     // whole (crisp), so the letters match "angel" set in it (scripts/wordmark-art.py)
     property int wordPixel: Math.max(1, Math.round(fontSize / 9))
     readonly property bool angel: variant === "angel"
-    readonly property var wordArt: Logos.wordmark(variant)
+    readonly property var wordArt: null
     // the demon rules — or, in heaven, the pact signed down there left its mark (Story.marked)
     property bool horns: Angel.demon || Story.marked
 
@@ -101,7 +101,7 @@ Item {
 
             PxText {
                 anchors.verticalCenter: parent.verticalCenter
-                text: "angel"
+                text: "Yomi"
                 font.family: Theme.fontTitle
                 font.pixelSize: root.fontSize
                 color: root.angel ? Theme.accent : Theme.text
@@ -109,45 +109,6 @@ Item {
                 styleColor: Qt.alpha(Theme.edge, 0.8)
             }
 
-            // classic: "OS" on a bevelled plate
-            PxBox {
-                visible: !root.angel
-                anchors.verticalCenter: parent.verticalCenter
-                width: os.implicitWidth + root.pixel * 6
-                height: root.fontSize + root.pixel * 2
-                color: Theme.accent
-                hiColor: Theme.mix(Theme.accent, "#ffffff", 0.45)
-                loColor: Theme.mix(Theme.accent, Theme.edge, 0.5)
-                PxText {
-                    id: os
-                    anchors.centerIn: parent
-                    text: "OS"
-                    font.family: Theme.fontTitle
-                    font.pixelSize: root.fontSize
-                    font.bold: true
-                    color: Theme.selectText
-                }
-            }
-
-            // angel: cyan "OS" and a sparkle
-            PxText {
-                visible: root.angel
-                anchors.verticalCenter: parent.verticalCenter
-                text: "OS"
-                font.family: Theme.fontTitle
-                font.pixelSize: root.fontSize
-                font.bold: true
-                color: Theme.accent2
-                style: Text.Outline
-                styleColor: Qt.alpha(Theme.edge, 0.8)
-            }
-            PxIcon {
-                visible: root.angel
-                anchors.top: parent.top
-                name: "sparkle"
-                pixel: Math.max(1, root.pixel - 1)
-                fill: Theme.accent3
-            }
         }
     }
 }

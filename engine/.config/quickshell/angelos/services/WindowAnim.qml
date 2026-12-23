@@ -182,7 +182,7 @@ Singleton {
     }
     // a throwaway window that opens and closes itself, to see both animations
     function preview() {
-        Shell.exec(Shell.terminalArgv(["sh", "-c", "printf '\\n  ♡ angelOS: " + I18n.t("привет… и пока!", "hello… and bye!") + "\\n'; sleep 1.6"], "angelos.closepreview"));
+        Shell.exec(Shell.terminalArgv(["sh", "-c", "printf '\\n  ♡ Yomi: " + I18n.t("привет… и пока!", "hello… and bye!") + "\\n'; sleep 1.6"], "angelos.closepreview"));
     }
     function refresh() {
         if (!reader.running)

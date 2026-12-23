@@ -46,13 +46,28 @@ class ProfileTest(unittest.TestCase):
         self.assertEqual(settings["appearance"]["motion"], "full")
         self.assertEqual(settings["power"]["eco"], "off")
         for name in ("argent", "cinder", "vesper", "praline", "ramune"):
-            self.assertTrue((self.profile / "Pictures/Yomibana" / (name + ".jpg")).is_file())
+            self.assertTrue((self.profile / "Pictures/Yomi/Schemes" / (name + ".jpg")).is_file())
         (self.profile / "Documents/notes").write_text("mine")
         self.command(self.cli, "uninstall")
         self.assertFalse(self.cli.is_symlink())
         self.assertFalse(self.profile.exists())
         self.assertEqual(next(self.profile.parent.glob("yomibana-pixel-backup-*/Documents/notes")).read_text(), "mine")
         self.assertEqual(self.original.read_text(), "// Existing configuration\n")
+
+    def test_migration(self):
+        self.command("sh", "install.sh")
+        shell = self.profile / ".config/quickshell/angelos"
+        (shell / ".yomi-version").unlink()
+        (shell / "previous").touch()
+        settings = self.profile / ".config/angelos/settings.json"
+        before = settings.read_bytes()
+        self.command("sh", "install.sh", "--upgrade")
+        self.assertEqual(settings.read_bytes(), before)
+        self.assertTrue((shell / ".yomi-version").is_file())
+        self.assertTrue((self.profile / ".local/share/yomi-before-upgrade/previous").exists())
+        self.command("sh", "install.sh", "--upgrade", ok=False)
+        for album in ("Claymore", "Berserk", "Evangelion", "Hellsing", "Doki-Doki", "Nekopara"):
+            self.assertTrue(list((self.profile / "Pictures/Yomi" / album).glob("*.jpg")))
 
     def test_conflict(self):
         self.profile.mkdir(parents=True)

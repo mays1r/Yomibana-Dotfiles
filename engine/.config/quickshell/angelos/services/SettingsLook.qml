@@ -15,7 +15,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string picked: Quickshell.env("ANGELOS_SETTINGS_OLD") === "1" ? "win11" : Config.settingsUi.look === "p5" ? "p5" : "win11"
+    readonly property string picked: "win11"
     property string look: "win11"
     readonly property bool p5: look === "p5"
     // the P5 look opens over the whole desktop (SettingsOverlay); Golden Gate and hell's dresses

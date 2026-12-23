@@ -340,7 +340,7 @@ Rectangle {
                             network: I18n.t("Подключение и обмен файлами", "Connection and file sharing"),
                             personal: I18n.t("Фон, тема, панель задач", "Background, theme, taskbar"),
                             apps: I18n.t("По умолчанию и автозапуск", "Defaults and autostart"),
-                            angelos: I18n.t("Версия angelOS и обновления", "angelOS version and updates")
+                            angelos: I18n.t("Версия Yomi и обновления", "Yomi version and updates")
                         })[modelData.id]
                         onClicked: root.openPage(root.target(modelData))
                     }
@@ -354,7 +354,7 @@ Rectangle {
             PxText {
                 font.pixelSize: 20
                 font.weight: Font.DemiBold
-                text: I18n.t("Настройки angelOS", "angelOS settings")
+                text: I18n.t("Настройки Yomi", "Yomi settings")
             }
             Flow {
                 id: extraFlow

@@ -1801,7 +1801,7 @@ PanelWindow {
         case "updated":
             return item.ok ? {
                 "icon": "check",
-                "text": I18n.t("angelOS обновлена", "angelOS updated")
+                "text": I18n.t("Yomi обновлена", "Yomi updated")
             } : {
                 "icon": "warn",
                 "text": I18n.t("Обновление не удалось", "The update failed"),

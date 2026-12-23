@@ -106,7 +106,7 @@ Singleton {
                     if (r.error)
                         lines.push(r.error);
                     if (root.themePending)
-                        lines.push(I18n.t("Тема angelOS включится, когда Strata закроется (он помнит свою тему, пока открыт).", "The angelOS theme switches on once Strata closes (it keeps its own theme while it is open)."));
+                        lines.push(I18n.t("Тема Yomi включится, когда Strata закроется (он помнит свою тему, пока открыт).", "The Yomi theme switches on once Strata closes (it keeps its own theme while it is open)."));
                     root.log = lines.join("\n") || I18n.t("уже всё на месте", "everything is in place already");
                 } catch (e) {
                     root.log = text.trim();

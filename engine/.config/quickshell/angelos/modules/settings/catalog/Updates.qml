@@ -12,7 +12,7 @@ import qs.modules.settings.kit
 CatPage {
     id: page
     heading: I18n.t("Обновления", "Updates")
-    subtitle: I18n.t("Перед обновлением всё сохраняется — если что-то сломается, вернёшь здесь же.", "Everything is saved before an update; if something breaks, roll back right here.")
+    subtitle: I18n.t("Yomi · перед установкой сохраняется предыдущая оболочка.", "Yomi keeps the previous shell for rollback.")
     Component.onCompleted: {
         Updates.find();
         if (Updates.repo && Updates.state === "idle")
@@ -22,42 +22,6 @@ CatPage {
         name: "status"
         title: I18n.t("Состояние", "Status")
         icon: "download"
-        // no repository yet: offer the official one
-        CatCustom {
-            wide: true
-            CatBox {
-                // no repository yet: offer the official one
-                Column {
-                    visible: !Updates.repo
-                    width: parent.width
-                    spacing: Theme.u * 4
-                    PxText {
-                        width: parent.width
-                        wrapMode: Text.Wrap
-                        text: I18n.t("Репозиторий dotfiles не найден. Скачать официальный в ~/.local/share/angelos/dotfiles, чтобы получать обновления?", "No dotfiles repository found. Download the official one to ~/.local/share/angelos/dotfiles to receive updates?")
-                    }
-                    PxButton {
-                        icon: "download"
-                        accent: true
-                        enabled: !Updates.busy
-                        text: Updates.state === "cloning" ? I18n.t("скачиваю…", "downloading…") : I18n.t("Скачать dotfiles", "Download dotfiles")
-                        onClicked: Updates.clone()
-                    }
-                }
-            }
-        }
-        CatCustom {
-            present: Updates.release !== null
-            label: I18n.t("Релиз", "Release")
-            hint: Updates.release ? Updates.release.date : ""
-            CatBox {
-                PxText {
-                    width: parent.width
-                    text: Updates.release ? Wallpapers.releaseLabel(Updates.release) : ""
-                    color: Theme.accent
-                }
-            }
-        }
         CatCustom {
             present: !!Updates.repo
             label: I18n.t("Репозиторий", "Repository")
@@ -66,7 +30,7 @@ CatPage {
                 PxText {
                     width: parent.width
                     elide: Text.ElideMiddle
-                    text: Updates.repo + (Updates.branch ? "  ·  " + Updates.branch : "")
+                    text: "mays1r/Yomibana-Dotfiles  ·  main"
                 }
             }
         }
@@ -81,7 +45,7 @@ CatPage {
                     color: Updates.error || Updates.failedUpdate ? Theme.danger : Updates.available ? Theme.accent : Theme.toneFor("textDim", parent)
                     // a failed attempt that wasn't undone moved the repository, not the system:
                     // "up to date" would be a lie then
-                    text: Updates.state === "checking" ? I18n.t("проверяю…", "checking…") : Updates.error ? "✕ " + Updates.error : Updates.available ? I18n.t("доступно изменений: ", "changes available: ") + Updates.behind : Updates.failedUpdate ? I18n.t("последнее обновление не установилось — см. ниже", "the last update did not install — see below") : I18n.t("у тебя последняя версия ♡", "you are up to date ♡")
+                    text: Updates.state === "updating" ? I18n.t("Скачиваю и устанавливаю Yomi…", "Downloading and installing Yomi…") : Updates.state === "checking" ? I18n.t("проверяю…", "checking…") : Updates.error ? "✕ " + Updates.error : Updates.available ? I18n.t("доступно обновлений: ", "changes available: ") + Updates.behind : Updates.failedUpdate ? I18n.t("последнее обновление не установилось — см. ниже", "the last update did not install — see below") : I18n.t("у тебя последняя версия ♡", "you are up to date ♡")
                 }
             }
         }
@@ -153,7 +117,8 @@ CatPage {
         }
         CatNote {
             present: !!Updates.repo && !Updates.blocked && !Updates.needsRestart
-            text: Updates.systemPackages >= 0 && !Updates.busy ? I18n.t("Система обновлена вместе с angelOS (пакетов: ", "The system was updated along with angelOS (packages: ") + Updates.systemPackages + ")." : I18n.t("«Обновить» сначала обновляет систему (pacman -Syu, спросит пароль администратора), потом angelOS — чтобы новой оболочке хватило свежих Quickshell и Qt.", "Update upgrades the system first (pacman -Syu, asks for the admin password), then angelOS — so the new shell gets a fresh enough Quickshell and Qt.")
+            text: I18n.t("Кнопка обновляет оболочку и добавляет новые обои. Настройки и пакеты системы сохраняются.", "Update the shell and add new wallpapers. Settings and system packages are preserved.")
+
         }
         CatNote {
             present: Updates.needsRestart
@@ -179,20 +144,12 @@ CatPage {
     CatGroup {
         name: "restored"
         id: failedGroup
-        title: Updates.lastStatus === "restored" ? I18n.t("Возвращено как было", "Restored") : Updates.lastStatus === "restore-failed" ? I18n.t("Вернуть не получилось", "The restore failed") : I18n.t("Обновление не установлено", "The update is not installed")
-        icon: Updates.lastStatus === "restored" ? "heart" : "warn"
-        present: Updates.canRestore || Updates.lastStatus === "restored" && Updates.conflicts.length > 0
+        title: I18n.t("Предыдущая оболочка", "Previous shell")
+        icon: "refresh"
+        present: Updates.canRestore
         CatNote {
-            present: Updates.lastStatus !== "restored"
-            text: "✕ " + (Updates.lastStatus === "restore-failed" ? Updates.failure : Updates.failureText(Updates.failedStage, Updates.failure))
-        }
-        CatNote {
-            present: Updates.lastStatus !== "restored" && Updates.lastStatus !== "restore-failed"
-            text: Updates.nextStep(Updates.failedStage)
-        }
-        CatNote {
-            present: Updates.lastStatus !== "restored"
-            text: Updates.lastStatus === "restore-failed" ? I18n.t("Снимок цел, ничего из него не потеряно. Подробности — в журнале ниже; можно поправить и попробовать ещё раз.", "The snapshot is intact, nothing from it is lost. Details are in the log below; fix it and try again.") : I18n.t("Часть файлов могла уже смениться. Перед обновлением всё, что оно трогает, сохранено — можно вернуть систему к состоянию до этой попытки. Файлы, которые ты успел изменить после неё, останутся как есть.", "Some files may already have changed. Everything the update touches was saved first — you can put the system back to how it was before this attempt. Files you changed after it stay as they are.")
+            present: Updates.lastStatus === "restore-failed"
+            text: Updates.failure
         }
         CatCustom {
             label: I18n.t("Снимок", "Snapshot")

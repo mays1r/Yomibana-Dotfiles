@@ -102,7 +102,7 @@ PanelWindow {
         anchors.centerIn: parent
         width: row.implicitWidth + Theme.pad * 2 + Theme.u * 8
         height: titleHeight + col.implicitHeight + Theme.pad * 2 + Theme.u * 10
-        title: I18n.t("Завершение работы angelOS", "angelOS session")
+        title: I18n.t("Завершение работы Yomi", "Yomi session")
         icon: "power"
         onCloseClicked: Shell.sessionOpen = false
 

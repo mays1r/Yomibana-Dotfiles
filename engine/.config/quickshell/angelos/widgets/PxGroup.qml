@@ -90,11 +90,22 @@ Item {
     implicitHeight: bare ? col.implicitHeight : fluent ? (foldable ? fold.y + fold.height + (folded ? 0 : col.implicitHeight + Theme.u * 4) : col.y + col.implicitHeight + Theme.u * (pixelLayout ? 5 : angel ? 4 : 3)) : classic ? card.y + col.implicitHeight + Theme.pad * 2 : col.y + col.implicitHeight + Theme.pad
 
     // ---- the angelOS look: one raised card, the caption inside ----
-    PxBox {
+    Rectangle {
+        radius: Theme.u * 3
+        border.color: Theme.mix(Theme.face, Theme.accent, 0.44)
+        border.width: Math.max(1, Theme.u / 2)
+        Rectangle {
+            x: Theme.u * 7
+            y: -Theme.u
+            width: Theme.u * 18
+            height: Theme.u * 3
+            rotation: -3
+            color: Qt.alpha(Theme.accent, 0.78)
+        }
         visible: root.angel && !root.bare && root.outlined && root.page?.desktop10Settings !== true
         width: root.width
         height: root.height
-        color: Theme.mix(Theme.toneOf(root.settingsSkin, "face"), Theme.toneOf(root.settingsSkin, "faceAlt"), 0.6)
+        color: Theme.mix(Theme.toneOf(root.settingsSkin, "face"), Theme.toneOf(root.settingsSkin, "faceAlt"), 0.25)
     }
     Rectangle {
         visible: root.angel && !root.outlined && head.visible && root.page?.desktop10Settings !== true

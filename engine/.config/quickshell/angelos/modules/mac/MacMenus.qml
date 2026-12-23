@@ -234,7 +234,7 @@ Singleton {
     }
     readonly property var angelMenu: ({
             "id": "m:angel",
-            "title": "angelOS",
+            "title": "Yomi",
             "emblem": true,
             "items": AppMenu.tidy([fn("a:about", I18n.t("Об этом компьютере", "About This Computer"), () => Shell.openSettings("about")), AppMenu.sep("a1"), fn("a:settings", I18n.t("Системные настройки…", "System Settings…"), () => Shell.openSettings()), fn("a:updates", Updates.available ? I18n.t("Обновления — есть новое", "Updates — something new") : I18n.t("Обновления…", "Updates…"), () => Shell.openSettings("updates")), AppMenu.sep("a2"), AppMenu.submenu("a:force", I18n.t("Завершить принудительно", "Force Quit"), runningApps.map(a => fn("a:kill" + a.pid, a.name, () => Quickshell.execDetached(["kill", "-KILL", String(a.pid)])))), AppMenu.sep("a3"), fn("a:sleep", I18n.t("Сон", "Sleep"), () => Shell.suspend()), fn("a:restart", I18n.t("Перезагрузить…", "Restart…"), () => Shell.sessionOpen = true), fn("a:off", I18n.t("Выключить…", "Shut Down…"), () => Shell.sessionOpen = true), AppMenu.sep("a4"), fn("a:lock", I18n.t("Заблокировать экран", "Lock Screen"), () => Shell.lock(), {
                     "keys": Config.mac.keys ? ["ctrl", "logo", "q"] : []
@@ -421,7 +421,7 @@ Singleton {
         }
         out.push(AppMenu.sep("p2"), {
             "id": "p:eco",
-            "label": I18n.t("Режим экономии angelOS", "angelOS Eco Mode"),
+            "label": I18n.t("Режим экономии Yomi", "Yomi Eco Mode"),
             "type": "switch",
             "checked": Power.eco,
             "keepOpen": true,

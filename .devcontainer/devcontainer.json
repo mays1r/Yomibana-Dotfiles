@@ -1,11 +1,11 @@
 {
-  "name": "Yomibana Pixel · Arch Linux",
+  "name": "Yomi · Arch Linux",
   "build": {"dockerfile": "Dockerfile"},
   "remoteUser": "pixel",
   "runArgs": ["--shm-size=512m"],
   "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": {"label": "Yomibana Pixel", "onAutoForward": "notify"},
+    "6080": {"label": "Yomi", "onAutoForward": "notify"},
     "5901": {"onAutoForward": "ignore"}
   },
   "postStartCommand": "bash .devcontainer/start.sh"

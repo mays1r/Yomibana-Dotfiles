@@ -184,9 +184,25 @@ PxBox {
 
     Rectangle {
         id: brand
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+            GradientStop { position: 0; color: Theme.mix(Theme.face, Theme.accent, 0.32) }
+            GradientStop { position: 1; color: Theme.mix(Theme.face, Theme.accent2, 0.22) }
+        }
         width: parent.width
         height: root.px(27)
         color: root.prefs.accent ? Theme.mix(Theme.menuHeader, root.prefs.accentColor, 0.45) : Theme.menuHeader
+        Repeater {
+            model: 2
+            PxIcon {
+                required property int index
+                name: "sparkle"
+                anchors.verticalCenter: parent.verticalCenter
+                x: index ? parent.width - width - root.iu * 7 : root.iu * 7
+                ink: Theme.accent2
+                pixel: root.iu
+            }
+        }
         AngelLogo {
             x: Math.floor((parent.width - width) / 2)
             y: Math.floor((parent.height - height) / 2)
@@ -244,7 +260,7 @@ PxBox {
                 required property int index
                 separator: !!modelData.separator
                 text: modelData.text || ""
-                icon: modelData.icon || ""
+                icon: ["search", "terminal", "folder", "image", "gear", "download"].includes(modelData.icon) ? "yomi_" + modelData.icon : modelData.icon || ""
                 hint: modelData.hint || ""
                 highlighted: root.current === index
                 // whole pixels: the row's height, its icon's box and art pixel (iconScale × Theme.u)

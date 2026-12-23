@@ -146,7 +146,7 @@ Singleton {
             return;
         critical.restart();
         const verb = criticalAction === "hibernate" ? I18n.t("гибернация", "hibernating") : criticalAction === "poweroff" ? I18n.t("выключаюсь", "powering off") : I18n.t("ухожу в сон", "going to sleep");
-        warner.command = ["notify-send", "-a", "angelOS", "-u", "critical", "--wait", "-h", "string:x-angelos-sound:error", "-i", iconDir + "battery-empty.svg", "-A", "hold=" + I18n.t("Не сейчас (10 мин)", "Not now (10 min)"), I18n.t("Через минуту: ", "In a minute: ") + verb, I18n.t("Батарея " + percent + " %. Подключи зарядку, и ничего не случится.", "Battery at " + percent + "%. Plug in the charger and nothing happens.")];
+        warner.command = ["notify-send", "-a", "Yomi", "-u", "critical", "--wait", "-h", "string:x-angelos-sound:error", "-i", iconDir + "battery-empty.svg", "-A", "hold=" + I18n.t("Не сейчас (10 мин)", "Not now (10 min)"), I18n.t("Через минуту: ", "In a minute: ") + verb, I18n.t("Батарея " + percent + " %. Подключи зарядку, и ничего не случится.", "Battery at " + percent + "%. Plug in the charger and nothing happens.")];
         warner.running = true;
     }
     Process {

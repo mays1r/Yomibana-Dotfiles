@@ -15,7 +15,7 @@ CatPage {
     id: page
     heading: I18n.t("Горячие клавиши", "Shortcuts")
     subtitle: (Keybinds.profile ? I18n.t("Профиль темы: ", "Theme profile: ") + (Keybinds.profile === "macos" ? I18n.t("macOS (Golden Gate)", "macOS (Golden Gate)") : I18n.t("пиксельная тема", "the pixel theme")) + " — " + String(Keybinds.file).split("/").pop() + I18n.t(". Изменения здесь меняют только эту тему; у другой темы свой профиль. ", ". Changes here touch this theme only; the other theme has its own profile. ") : "")
-        + I18n.t("Нажми на сочетание, чтобы поменять его — сохраняется с бэкапом. Внизу — общие клавиши и те, что заняты самой angelOS (Alt+Tab, лупа).", "Click a shortcut to change it; it is saved with a backup. Below: the shared keys and the ones angelOS itself takes (Alt+Tab, the lens).")
+        + I18n.t("Нажми на сочетание, чтобы поменять его — сохраняется с бэкапом. Внизу — общие клавиши и те, что заняты самой Yomi (Alt+Tab, лупа).", "Click a shortcut to change it; it is saved with a backup. Below: the shared keys and the ones Yomi itself takes (Alt+Tab, the lens).")
     Component.onCompleted: Keybinds.refresh()
     property string filter: ""
     property int editing: -1               // bind id whose combination is being recorded
@@ -197,7 +197,7 @@ CatPage {
         CatChoice {
             present: addGroup.kind === "action"
             label: I18n.t("Системный вызов", "System call")
-            hint: I18n.t("действия angelOS (лаунчер, «Пуск», буфер, блокировка…) и окон", "angelOS's actions (launcher, Start, clipboard, lock…) and the windows'")
+            hint: I18n.t("действия Yomi (лаунчер, «Пуск», буфер, блокировка…) и окон", "Yomi's actions (launcher, Start, clipboard, lock…) and the windows'")
             combo: true
             model: Keybinds.catalog.map((c, i) => ({
                         "label": c.label,
@@ -403,7 +403,7 @@ CatPage {
                                         visible: entry.info.detail !== entry.info.label || !!entry.modelData.file
                                         // the binds angelOS writes into its own files (Keybinds: cfg/angelos-windows.kdl,
                                         // angelos.kdl) change on their pages, named in the section
-                                        text: entry.info.detail + (entry.modelData.editable ? "" : entry.modelData.file === "keybinds-common.kdl" ? I18n.t("  · общий для обеих тем", "  · shared by both themes") : entry.modelData.file ? I18n.t("  · пишет angelOS (", "  · written by angelOS (") + entry.modelData.file + ")" : I18n.t("  · правится только в файле", "  · edit it in the file"))
+                                        text: entry.info.detail + (entry.modelData.editable ? "" : entry.modelData.file === "keybinds-common.kdl" ? I18n.t("  · общий для обеих тем", "  · shared by both themes") : entry.modelData.file ? I18n.t("  · пишет Yomi (", "  · written by Yomi (") + entry.modelData.file + ")" : I18n.t("  · правится только в файле", "  · edit it in the file"))
                                         kind: "tiny"
                                         dim: true
                                         elide: Text.ElideMiddle

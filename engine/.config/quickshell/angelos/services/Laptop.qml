@@ -241,7 +241,7 @@ Singleton {
         id: lidHold
         running: root.lidOurs && (!Shell.dev || Quickshell.env("ANGELOS_LAPTOP_STAND") === "1")
         stdinEnabled: true           // `cat` exits with the pipe: a shell gone leaves no inhibitor behind
-        command: ["systemd-inhibit", "--what=handle-lid-switch", "--who=angelOS", "--why=" + I18n.t("крышку обрабатывает angelOS (Настройки → Питание)", "angelOS handles the lid (Settings → Power)"), "--mode=block", "cat"]
+        command: ["systemd-inhibit", "--what=handle-lid-switch", "--who=Yomi", "--why=" + I18n.t("крышку обрабатывает Yomi (Настройки → Питание)", "Yomi handles the lid (Settings → Power)"), "--mode=block", "cat"]
     }
 
     // ---- the touchpad on / off (its key; niri's `touchpad { off }`, InputConfig) ----

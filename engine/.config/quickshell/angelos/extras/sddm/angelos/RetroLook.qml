@@ -216,7 +216,7 @@ Item {
         id: dialog
         objectName: "center"
         visible: root.primary
-        title: g.t("Вход в angelOS", "Log On to angelOS")
+        title: g.t("Вход в Yomi", "Log On to Yomi")
         icon: "lock"
         width: Math.min(root.u * 230, root.width - root.u * 20)
         height: barH + root.u * 8 + banner.height + form.implicitHeight + root.u * 14
@@ -271,7 +271,7 @@ Item {
                     Row {
                         spacing: root.u * 2
                         Text {
-                            text: "angelOS"
+                            text: "Yomi"
                             color: "#ffffff"
                             font.family: g.titleFont
                             font.pixelSize: g.titlePx(36)
@@ -324,7 +324,7 @@ Item {
                     width: form.width - root.u * 30
                     wrapMode: Text.Wrap
                     anchors.verticalCenter: parent.verticalCenter
-                    text: g.t("Введите пароль для входа в angelOS. Сердечки вместо букв — так задумано ♡", "Type your password to log on to angelOS. Hearts instead of letters, on purpose ♡")
+                    text: g.t("Введите пароль для входа в Yomi. Сердечки вместо букв — так задумано ♡", "Type your password to log on to Yomi. Hearts instead of letters, on purpose ♡")
                 }
             }
 
@@ -596,7 +596,7 @@ Item {
     Win {
         id: shutdown
         visible: false
-        title: g.t("Завершение работы angelOS", "Shut Down angelOS")
+        title: g.t("Завершение работы Yomi", "Shut Down Yomi")
         icon: "power"
         width: Math.min(root.u * 190, root.width - root.u * 20)
         height: barH + root.u * 30 + choices.height
@@ -795,7 +795,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 rotation: -90
-                text: "angelOS 98"
+                text: "Yomi 98"
                 color: "#ffffff"
                 font.family: g.titleFont
                 font.pixelSize: g.titlePx(18)
@@ -873,7 +873,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 Text {
-                    text: "angelOS 98"
+                    text: "Yomi 98"
                     color: "#ffffff"
                     style: Text.Outline
                     styleColor: root.pal.edge

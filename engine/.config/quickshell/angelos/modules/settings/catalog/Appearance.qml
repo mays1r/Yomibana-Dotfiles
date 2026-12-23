@@ -9,14 +9,14 @@ import qs.modules.settings.kit
 
 CatPage {
     heading: I18n.t("Внешний вид", "Appearance")
-    subtitle: I18n.t("Основная тема angelOS и дополнительные светлые и тёмные палитры.", "The original angelOS theme and additional light and dark palettes.")
+    subtitle: I18n.t("Основная тема Yomi и дополнительные светлые и тёмные палитры.", "The original Yomi theme and additional light and dark palettes.")
     Component.onCompleted: BlurConfig.refresh()
     CatGroup {
         name: "desktop10"
         title: I18n.t("Оформление рабочего стола 10", "Desktop 10 appearance")
         icon: "palette"
         CatNote {
-            text: I18n.t("В этой теме боковая панель отключена, а игра приостановлена. Прогресс сохранён и продолжится в оригинальной теме angelOS.", "The sidebar is disabled and the game is paused in this theme. Progress is saved and continues in the original angelOS theme.")
+            text: I18n.t("В этой теме боковая панель отключена, а игра приостановлена. Прогресс сохранён и продолжится в оригинальной теме Yomi.", "The sidebar is disabled and the game is paused in this theme. Progress is saved and continues in the original Yomi theme.")
         }
         CatChoice {
             label: I18n.t("Цветовой режим", "Colour mode")
@@ -166,7 +166,7 @@ CatPage {
             model: [
                 { "label": "Windows 10", "value": "win10" },
                 { "label": "Windows 11", "value": "win11" },
-                { "label": "angelOS", "value": "angel" }
+                { "label": "Yomi", "value": "angel" }
             ]
             currentValue: Config.desktop10Appearance.titleButtons
             onActivated: v => Config.desktop10Appearance.titleButtons = v
@@ -251,39 +251,16 @@ CatPage {
             }
         }
     }
-    // how the Settings window looks (services/SettingsLook); Golden Gate has System Settings instead
     CatGroup {
         name: "settingslook"
-        title: I18n.t("Вид окна настроек", "Settings window look")
-        icon: "gear"
-        present: Config.settingsUi.skin !== "goldengate"
+        title: I18n.t("Литературный клуб", "Literature club")
+        icon: "heart"
         CatChoice {
-            label: I18n.t("Вид окна настроек", "Settings window look")
-            hint: I18n.t("Привычный — окно как в Windows 11. Новый — Persona 5 на весь экран. Сменится, когда закроешь настройки.", "Familiar: a window like Windows 11. New: Persona 5 over the whole screen. Changes once Settings are closed.")
-            model: [
-                {
-                    "label": I18n.t("Привычный", "Familiar"),
-                    "value": "win11",
-                    "icon": "window"
-                },
-                {
-                    "label": I18n.t("Новый (P5)", "New (P5)"),
-                    "value": "p5",
-                    "icon": "sparkle"
-                }
-            ]
-            currentValue: Config.settingsUi.look === "p5" ? "p5" : "win11"
-            onActivated: v => {
-                Config.settingsUi.look = v;
-                Config.settingsUi.lookAsked = true;
-            }
-        }
-        CatToggle {
-            present: Config.settingsUi.look === "p5"
-            label: I18n.t("Силуэт персонажа в покое", "The character's silhouette at rest")
-            hint: I18n.t("Пока персонаж не двигается, он стоит тёмным силуэтом и оживает от курсора. Выключено: всегда в цвете.", "While the character is still, it stands as a dark silhouette and wakes at the pointer. Off: always in colour.")
-            checked: Config.settingsUi.dollRest
-            onToggled: v => Config.settingsUi.dollRest = v
+            label: I18n.t("На полях блокнота", "Notebook companion")
+            model: [{label:"Hana",value:"rose"}, {label:"Sora",value:"violet"},
+                    {label:I18n.t("Скрыть","Hide"),value:"off"}]
+            currentValue: Config.settingsUi.member
+            onActivated: v => Config.settingsUi.member = v
         }
     }
     CatGroup {
@@ -753,7 +730,7 @@ CatPage {
         CatChoice {
             label: I18n.t("Окончание в названиях", "Name ending")
             // suffix-ok: the three endings themselves
-            hint: I18n.t("calendar.exe, .sh или .bin — для красоты, в подписях окошек angelOS", "calendar.exe, .sh or .bin — just for looks, in angelOS's window titles")
+            hint: I18n.t("calendar.exe, .sh или .bin — для красоты, в подписях окошек Yomi", "calendar.exe, .sh or .bin — just for looks, in Yomi's window titles")
             model: I18n.suffixes.map(s => ({
                         "label": "." + s,
                         "value": s
@@ -873,7 +850,7 @@ CatPage {
         }
         CatToggle {
             present: Config.appearance.themeApps
-            label: I18n.t("Qt-приложения в стиле angelOS", "Qt apps in the angelOS look")
+            label: I18n.t("Qt-приложения в стиле Yomi", "Qt apps in the Yomi look")
             hint: I18n.t("Программы на Qt (qBittorrent, kdenlive…) в цветах темы. Открытые меняются сразу, остальные — при запуске.", "Qt apps (qBittorrent, kdenlive…) in the theme's colours. Open ones change at once, others on start.")
             checked: Config.appearance.qtStyle
             onToggled: c => Config.appearance.qtStyle = c

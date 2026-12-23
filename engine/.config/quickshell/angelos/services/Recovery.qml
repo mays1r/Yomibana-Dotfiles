@@ -99,7 +99,7 @@ Singleton {
     }
     Process {
         id: picker
-        command: ["sh", "-c", 'python3 "$1" "$2" "$3" "*.tar.gz" "*.angelos"', "sh", Quickshell.shellDir + "/scripts/pick-file.py", I18n.t("angelOS — восстановить из файла", "angelOS — restore from a file"), I18n.t("Сохранения angelOS", "angelOS saves")]
+        command: ["sh", "-c", 'python3 "$1" "$2" "$3" "*.tar.gz" "*.angelos"', "sh", Quickshell.shellDir + "/scripts/pick-file.py", I18n.t("Yomi — восстановить из файла", "Yomi — restore from a file"), I18n.t("Сохранения Yomi", "Yomi saves")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const f = text.trim();

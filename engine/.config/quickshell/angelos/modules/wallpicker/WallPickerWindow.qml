@@ -163,7 +163,7 @@ Scope {
                                     "value": ""
                                 }
                             ].concat(mine.folders.map(f => ({
-                                        "label": f.replace(Config.home, "~"),
+                                        "label": f.replace(Config.home + "/Pictures/Yomi/", "").replace(Config.home, "~"),
                                         "value": f
                                     })))
                             currentValue: mine.folder
@@ -411,7 +411,7 @@ Scope {
                         id: findBar
                         spacing: win.u * 2
                         Repeater {
-                            model: [["wallhaven", "Wallhaven"], ["packs", I18n.t("Паки angelOS", "angelOS packs")], ["github", "GitHub"]]
+                            model: [["wallhaven", "Wallhaven"], ["packs", I18n.t("Паки Yomi", "Yomi packs")], ["github", "GitHub"]]
                             PxButton {
                                 required property var modelData
                                 compact: true

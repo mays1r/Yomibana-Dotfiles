@@ -52,7 +52,7 @@ JsonAdapter {
         property bool showMedia: true
         property bool showSeconds: false
         property string clockFormat: "auto" // auto (12 h in English, 24 h in Russian) | 24 | 12
-        property string startLabel: "angelOS"
+        property string startLabel: "Yomi"
         property string startButtonStyle: "classic" // the bar's Start button: classic (bevelled, the logo) | capsule (an XP-like "start" pill in the accent)
         property string startStyle: "classic" // classic (Win98 list) | win11 (centred, pinned grid) | tiles (Windows 10: all apps + live tiles) | fullscreen (iPhone-like app grid) | xmb (PSP) | spotlight (a search pill)
         property var startPinned: []        // desktop entry ids pinned in Start
@@ -99,11 +99,12 @@ JsonAdapter {
     }
 
     property JsonObject wallpaper: JsonObject {
+        property bool yomiFoldersReady: false
         property bool followEdition: true
         property string pickerSource: "wallhaven" // the picker's «Find»: wallhaven | packs | github (services/WallPicker)
         property string pickerRepo: ""      // the last GitHub repository of wallpapers looked at
         property var recent: []             // the picker's «Недавние»: the last wallpapers put up, newest first
-        property string dir: "~/Pictures"
+        property string dir: "~/Pictures/Yomi"
         property string fallback: ""
         property var outputs: ({})          // "DP-1" -> path
         property var workspaces: ({})       // "DP-1:2" -> path
@@ -939,7 +940,8 @@ JsonAdapter {
         // the Settings window's look (services/SettingsLook): win11 (the Windows 11 view, the default
         // while P5 is being redone) | p5 (the P5 window over the desk); asked once (SettingsLookPrompt)
         property string look: "win11"
-        property bool lookAsked: false
+        property string member: "rose"
+        property bool lookAsked: true
         property bool dollRest: true        // P5: the character stands as a flat silhouette at rest (off: always in her colours)
         property bool skinChosen: false     // the look was picked (the wizard, or the banner on the settings home)
         property var usage: ({})            // page id -> visits; "Everyday" on the home page follows it

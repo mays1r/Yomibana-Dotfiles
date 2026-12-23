@@ -175,7 +175,7 @@ PxScroll {
             }
             PxText {
                 visible: root.settingsSkin !== "classic" && root.settingsSkin !== "goldengate"
-                text: root.settingsSkin === "stream" ? "● LIVE  /  angelOS" : "▸ " + I18n.exe("settings") + " / angelOS"
+                text: root.settingsSkin === "stream" ? "● LIVE  /  Yomi" : "▸ " + I18n.exe("settings") + " / Yomi"
                 kind: "tiny"
                 color: root.settingsSkin === "stream" ? Theme.streamLive : Theme.windoseLavender
                 font.bold: true

@@ -1570,7 +1570,7 @@ IpcHandler {
     }
     function testNotify(): void {
         if (!Shell.dev) {
-            Quickshell.execDetached(["notify-send", "-a", "angelOS", I18n.t("Привет ♡", "Hello ♡"), I18n.t("тестовое уведомление", "test notification")]);
+            Quickshell.execDetached(["notify-send", "-a", "Yomi", I18n.t("Привет ♡", "Hello ♡"), I18n.t("тестовое уведомление", "test notification")]);
             return;
         }
         Notifs.popups = Notifs.popups.concat([

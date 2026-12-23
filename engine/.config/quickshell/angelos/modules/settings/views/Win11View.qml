@@ -116,6 +116,22 @@ Item {
         color: Theme.accent
     }
 
+    // Ruled paper behind the cards. No off-screen texture or ticking canvas.
+    Rectangle {
+        anchors.fill: parent
+        clip: true
+        color: Theme.mix(Theme.desk, Theme.face, 0.48)
+        Repeater {
+            model: Math.ceil(root.height / (Theme.u * 13))
+            Rectangle {
+                required property int index
+                y: index * Theme.u * 13
+                width: root.width
+                height: 1
+                color: Qt.alpha(Theme.accent2, 0.115)
+            }
+        }
+    }
     // ---- the strip on the left: the search, you, the categories ----
     Item {
         id: nav
@@ -155,7 +171,7 @@ Item {
             anchors.fill: parent
             anchors.margins: -Theme.u * 2
             anchors.rightMargin: 0
-            color: Theme.mix(Theme.face, Theme.sunken, Theme.dark ? 0.62 : 0.4)
+            color: Theme.mix(Theme.face, Theme.accent, Theme.dark ? 0.095 : 0.13)
             Rectangle {
                 anchors.right: parent.right
                 width: Theme.u
@@ -164,6 +180,60 @@ Item {
             }
         }
 
+        Rectangle {
+            id: club
+            visible: !root.rail && !root.view.searching && nav.height > Theme.u * 226 && Config.settingsUi.member !== "off"
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: parent.width - Theme.gap * 2
+            height: visible ? Theme.u * 38 : 0
+            color: Theme.mix(Theme.face, Theme.accent2, 0.14)
+            border.color: Theme.accent2
+            border.width: 1
+            radius: Theme.u * 3
+            ClubMember {
+                id: girl
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.u * 2
+                anchors.verticalCenter: parent.verticalCenter
+            }
+            Column {
+                anchors.left: girl.right
+                anchors.leftMargin: Theme.u * 2
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: Theme.u * 2
+                PxText { text: girl.violet ? "Sora" : "Hana"; color: Theme.accent; kind: "title" }
+                PxText { text: "YOMI  /  CLUB"; kind: "tiny"; color: Theme.textDim; width: parent.width; elide: Text.ElideRight }
+            }
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Config.settingsUi.member = girl.violet ? "rose" : "violet"
+            }
+        }
+        // Spine rings sit in the gutter, clear of the navigation hit boxes.
+        Repeater {
+            model: root.rail ? 0 : Math.floor(nav.height / (Theme.u * 24))
+            Rectangle {
+                required property int index
+                x: nav.width - Theme.u * 3
+                y: (index * 24 + 10) * Theme.u
+                width: Theme.u * 6
+                height: Theme.u * 3
+                color: Theme.accent2
+                radius: Theme.u
+                border.width: 1
+                border.color: Theme.edge
+                Rectangle {
+                    x: Theme.u
+                    y: 1
+                    width: parent.width - Theme.u * 2
+                    height: 1
+                    color: Qt.alpha("#ffffff", 0.7)
+                }
+            }
+        }
         // the search field (SettingsView puts it here); narrow, a magnifier that widens it
         Item {
             id: searchSlot
@@ -261,6 +331,7 @@ Item {
             id: cats
             visible: !root.view.searching
             anchors.fill: parent
+            anchors.bottomMargin: club.height + Theme.gap
             anchors.topMargin: you.y + you.height + Theme.gap
             anchors.leftMargin: root.rail ? (root.pixelLayout ? scrollbarGutter : 0) : nav.inset
             anchors.rightMargin: root.rail ? 0 : nav.inset
@@ -287,7 +358,8 @@ Item {
                             readonly property bool picked: cat.open && (!cat.tree || root.here.startsWith("cat:"))
                             width: parent.width
                             height: root.pixelLayout && root.rail ? Theme.u * 17 : Theme.fit(17)
-                            color: picked ? Theme.pixelSelected : catMouse.containsMouse ? Theme.pixelHover : "transparent"
+                            radius: Theme.u * 3
+                            color: picked ? Theme.mix(Theme.face, Theme.accent, 0.31) : catMouse.containsMouse ? Theme.pixelHover : "transparent"
                             border.width: (root.pixelLayout ? picked : cat.open) && root.view.navActive ? Math.max(1, Theme.u / 2) : 0
                             border.color: Theme.accent
 
@@ -409,6 +481,19 @@ Item {
         readonly property var entry: root.view.currentPage
         Item {
             id: header
+            Rectangle {
+                anchors.fill: parent
+                anchors.topMargin: Theme.u
+                anchors.bottomMargin: Theme.u
+                color: Theme.mix(Theme.face, Theme.accent2, 0.09)
+                radius: Theme.u * 2
+                Rectangle {
+                    anchors.bottom: parent.bottom
+                    width: parent.width
+                    height: Theme.u
+                    color: Theme.accent2
+                }
+            }
             x: Theme.gap
             width: parent.width - x * 2 - (root.pixelLayout && root.view.pageItem && root.view.pageItem.reserveScrollbar ? root.view.pageItem.scrollbarGutter : 0)
             height: Math.max(badge.height, titles.implicitHeight, undo.visible ? undo.height : newWin.height) + Theme.gap * 2

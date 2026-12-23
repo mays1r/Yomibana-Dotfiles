@@ -5,19 +5,14 @@ import Quickshell
 import Quickshell.Io
 import qs.config
 
-// Settings → Updates: update the system (pacman -Syu, the admin password through
-// the shell's polkit dialog), then pull the dotfiles repository this system was
-// installed from and run its installer (scripts/dotfiles-update.sh). Checks once a day
-// when allowed; never installs by itself. An update counts as installed only
-// when the script exits 0 after its "UPDATED" line; anything else is a failure
-// with the stage, the text and the snapshot to go back to (restore()).
+// Yomi updates the private shell only.
 Singleton {
     id: root
 
-    readonly property string script: Quickshell.shellDir + "/scripts/dotfiles-update.sh"
-    readonly property string managedDir: Config.home + "/.local/share/angelos/dotfiles"
+    readonly property string script: Quickshell.shellDir + "/scripts/yomi-update.py"
+    readonly property string managedDir: Config.home + "/.local/share/yomi/dotfiles"
     property string found: ""                     // repository found on disk
-    readonly property string repo: Config.expand(Config.updates.repo) || found
+    readonly property string repo: managedDir
     property string state: "idle"                 // idle | checking | updating | cloning | restoring | done | restored | failed
     property var log: []
     property int logTotal: 0                      // lines ever added to log (IPC `updates log N`)
@@ -27,7 +22,7 @@ Singleton {
     property int dirty: 0
     property string branch: ""
     property string upstream: ""
-    property string remote: ""
+    property string remote: "https://github.com/mays1r/Yomibana-Dotfiles"
     property bool trusted: true
     property string error: ""                     // the last check failed: why (no network…)
     readonly property bool busy: state === "checking" || state === "updating" || state === "cloning" || state === "restoring"
@@ -39,23 +34,8 @@ Singleton {
     // memory: UpdatePrompt asks to restart now or leave it for the next login
     property bool needsRestart: false
     property bool askRestart: false
-    // which big release this shell is (data/release.json, written when one is published):
-    // {number, codename, date}, null before the first
-    property var release: null
-    FileView {
-        path: Quickshell.shellDir + "/data/release.json"
-        printErrors: false
-        watchChanges: true
-        onFileChanged: reload()
-        onLoaded: {
-            try {
-                root.release = JSON.parse(text());
-            } catch (e) {
-                root.release = null;
-            }
-        }
-        onLoadFailed: root.release = null
-    }
+    // The fork tracks main, not numbered upstream releases.
+    readonly property var release: null
     // «what's new» hung on the desktop (modules/desktop/ChangelogPaper) after an update to a big
     // release whose author ticked the paper (owner Dotfiles → «ВАЖНО»): once per release, not on a
     // fresh system (its first run already is this release), not in tests unless asked
@@ -93,7 +73,7 @@ Singleton {
     // how the last run in this session ended (state goes back to idle with the check after it)
     property string lastRun: ""                   // "" | ok | failed | restored | restore-failed
     readonly property bool failedUpdate: lastStatus === "failed" || lastStatus === "started"
-    readonly property bool canRestore: !!backupDir && (failedUpdate || lastStatus === "restore-failed")
+    readonly property bool canRestore: !!backupDir
     function stageText(stage) {
         const t = {
             "repo": I18n.t("папка репозитория не найдена", "the repository folder is missing"),
@@ -103,10 +83,10 @@ Singleton {
             "local-commits": I18n.t("в репозитории свои коммиты", "the repository has commits of its own"),
             "snapshot": I18n.t("не удалось сделать резервную копию — ничего не менялось", "the snapshot could not be taken — nothing was changed"),
             "pull": I18n.t("git не смог подтянуть новую версию", "git could not fetch the new version"),
-            "system": I18n.t("система не обновилась — angelOS не трогали", "the system was not updated — angelOS was left as it is"),
-            "quickshell": I18n.t("новой версии нужен Quickshell новее — angelOS не трогали", "the new version needs a newer Quickshell — angelOS was left as it is"),
+            "system": I18n.t("система не обновилась — Yomi не трогали", "the system was not updated — Yomi was left as it is"),
+            "quickshell": I18n.t("новой версии нужен Quickshell новее — Yomi не трогали", "the new version needs a newer Quickshell — Yomi was left as it is"),
             "install": I18n.t("установщик завершился с ошибкой", "the installer failed"),
-            "niri-integration": I18n.t("не удалось подключить angelOS к niri", "angelOS could not be wired into niri"),
+            "niri-integration": I18n.t("не удалось подключить Yomi к niri", "Yomi could not be wired into niri"),
             "niri-validate": I18n.t("конфиг niri не прошёл проверку", "the niri config failed validation"),
             "niri-missing": I18n.t("niri не найден — конфиг нельзя проверить", "niri is not installed — the config cannot be checked"),
             "snapshot-started": I18n.t("обновление прервалось на середине", "the update was cut short")
@@ -123,8 +103,8 @@ Singleton {
             "local-commits": I18n.t("Ничего не менялось. Это рабочий клон со своими коммитами: перенеси их поверх новых (git pull --rebase) или ставь свою версию её установщиком (./install.sh).", "Nothing changed. This is a working clone with commits of its own: put them on top of the new ones (git pull --rebase), or install your version with its installer (./install.sh)."),
             "snapshot": I18n.t("Ничего не менялось. Освободи место на диске и проверь права на ~/.local/state/angelos, потом попробуй снова.", "Nothing changed. Free some disk space and check that ~/.local/state/angelos is writable, then try again."),
             "pull": I18n.t("Проверь подключение к интернету и попробуй ещё раз. Если снимок уже сделан — можно вернуть как было.", "Check the internet connection and try again. If a snapshot was taken, you can restore it."),
-            "system": I18n.t("Ничего из angelOS не менялось. Причина — в сообщении: введи пароль, дождись другого менеджера пакетов или обнови систему в терминале (sudo pacman -Syu), потом «Обновить» снова.", "Nothing of angelOS changed. The reason is in the message: give the password, wait for the other package manager, or update the system in a terminal (sudo pacman -Syu), then Update again."),
-            "quickshell": I18n.t("Ничего из angelOS не менялось, рабочий стол работает как прежде. Обнови пакет quickshell, когда в репозиториях появится нужная версия, и обнови снова.", "Nothing of angelOS changed, the desktop keeps working as it was. Update the quickshell package once the repositories have the needed version, then update again."),
+            "system": I18n.t("Ничего из Yomi не менялось. Причина — в сообщении: введи пароль, дождись другого менеджера пакетов или обнови систему в терминале (sudo pacman -Syu), потом «Обновить» снова.", "Nothing of Yomi changed. The reason is in the message: give the password, wait for the other package manager, or update the system in a terminal (sudo pacman -Syu), then Update again."),
+            "quickshell": I18n.t("Ничего из Yomi не менялось, рабочий стол работает как прежде. Обнови пакет quickshell, когда в репозиториях появится нужная версия, и обнови снова.", "Nothing of Yomi changed, the desktop keeps working as it was. Update the quickshell package once the repositories have the needed version, then update again."),
             "install": I18n.t("Верни как было кнопкой ниже: система вернётся к версии до попытки. Причина — в сообщении, весь вывод установщика — в install.log в папке снимка; если повторяется, приложи его к issue (angelos report).", "Restore with the button below: the system goes back to the version before the attempt. The reason is in the message, the installer's whole output is install.log in the snapshot folder; if it happens again, attach it to an issue (angelos report)."),
             "niri-integration": I18n.t("Верни как было кнопкой ниже, затем приложи журнал к issue (angelos report).", "Restore with the button below, then attach the log to an issue (angelos report)."),
             "niri-validate": I18n.t("Новый конфиг niri не прошёл проверку — со следующим входом niri бы его не принял. Верни как было кнопкой ниже.", "niri refuses the new config — the next login would fail with it. Restore with the button below."),
@@ -176,7 +156,7 @@ Singleton {
             return;
         state = "checking";
         error = "";
-        checker.command = ["bash", script, "--check", repo];
+        checker.command = ["python3", script, "--check", repo];
         checker.running = true;
     }
     function update() {
@@ -198,7 +178,7 @@ Singleton {
         _lastSay = "";
         log = [];
         addLog("» " + repo);
-        runner.command = ["bash", script, repo];
+        runner.command = ["python3", script, repo];
         runner.running = true;
     }
     function clone() {
@@ -211,7 +191,7 @@ Singleton {
         lastRun = "";
         failure = "";
         failedStage = "";
-        runner.command = ["bash", script, "--clone", managedDir];
+        runner.command = ["python3", script, "--clone", managedDir];
         runner.running = true;
     }
     // back to how things were before the last attempt (its snapshot)
@@ -225,17 +205,12 @@ Singleton {
         conflicts = [];
         log = [];
         addLog("» " + I18n.t("возвращаю как было: ", "restoring: ") + backupDir);
-        runner.command = ["bash", script, "--restore", backupDir];
+        runner.command = ["python3", script, "--restore", backupDir];
         runner.running = true;
     }
     function restartShell() {
         askRestart = false;
-        // `angelos restart` restarts the live instance: never from a dev one
-        if (Shell.dev) {
-            console.log("angelOS dev: restart skipped");
-            return;
-        }
-        Quickshell.execDetached([Quickshell.shellDir + "/bin/angelos", "restart"]);
+        Quickshell.reload(true);
     }
     function restartLater() {
         askRestart = false;
@@ -244,14 +219,14 @@ Singleton {
     Process {
         id: finder
         running: true
-        command: ["bash", root.script, "--find"]
+        command: ["python3", root.script, "--find"]
         stdout: StdioCollector {
             onStreamFinished: root.found = text.trim()
         }
     }
     Process {
         id: lastReader
-        command: ["bash", root.script, "--last"]
+        command: ["python3", root.script, "--last"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const conf = [];
@@ -262,7 +237,7 @@ Singleton {
                     if (k === "LAST") {
                         status = parts[0] || "";
                         stage = parts[1] === "-" ? "" : parts[1] || "";
-                        dir = parts[2] || "";
+                        dir = parts[2] === "previous" ? Config.home + "/.local/share/yomi/previous" : "";
                     } else if (k === "MESSAGE")
                         msg = parts.join(" ");
                     else if (k === "CONFLICT")
@@ -341,7 +316,7 @@ Singleton {
     Process {
         id: runner
         environment: root.scriptEnv
-        // the protocol lines of scripts/dotfiles-update.sh; the rest goes to the log
+        // the protocol lines of scripts/yomi-update.py; the rest goes to the log
         stdout: SplitParser {
             onRead: line => {
                 const p = line.split(" ");
@@ -405,7 +380,7 @@ Singleton {
                     if (pending && pending.shell && root.runsFilesOf(root.backupDir))
                         root.needsRestart = true;
                     if (root.needsRestart)
-                        root.askRestart = true;
+                        Qt.callLater(() => Quickshell.reload(true));
                 } else {
                     root.state = "failed";
                     root.lastRun = "restore-failed";
@@ -456,17 +431,9 @@ Singleton {
                     root.landed = pending.commits;
                     root.needsRestart = true;
                 }
-                // the apps the author added since: told (installed only when asked)
-                AppsSync.check();
-                // the installer ships default binds / cursor: put the user's choices back
-                WorkspaceAnim.reapply();
-                if (Cursors.hellOn)
-                    Cursors.put(Cursors.hellTheme, Config.cursor.size);
-                else if (Config.cursor.theme)
-                    Cursors.apply(Config.cursor.theme, Config.cursor.size);
                 // also after a "nothing new" run while an earlier update still waits
                 if (root.needsRestart)
-                    root.askRestart = true;
+                    Qt.callLater(() => Quickshell.reload(true));
             }
             root.find();
             Qt.callLater(root.check);
@@ -514,7 +481,7 @@ Singleton {
         if (head === Config.updates.notifiedFor)
             return;
         Config.updates.notifiedFor = head;
-        Quickshell.execDetached(["notify-send", "-a", "angelOS", "-i", "system-software-update", I18n.t("Доступно обновление angelOS", "An angelOS update is available"), I18n.t("Новых изменений: ", "New changes: ") + behind + I18n.t(". Настройки → Обновления.", ". Settings → Updates.")]);
+        Quickshell.execDetached(["notify-send", "-a", "Yomi", "-i", "system-software-update", I18n.t("Доступно обновление Yomi", "An Yomi update is available"), I18n.t("Новых изменений: ", "New changes: ") + behind + I18n.t(". Настройки → Обновления.", ". Settings → Updates.")]);
     }
     Timer {
         interval: 90 * 1000
@@ -546,7 +513,7 @@ Singleton {
                     return;
                 root._qtTold = root.qtMismatch;
                 const fix = /SYSTEM/.test(text) ? I18n.t("Обнови систему (sudo pacman -Syu), затем angelos restart.", "Update the system (sudo pacman -Syu), then angelos restart.") : I18n.t("Поставь пакет: sudo pacman -S quickshell, затем angelos restart.", "Install the package: sudo pacman -S quickshell, then angelos restart.");
-                Quickshell.execDetached(["notify-send", "-a", "angelOS", "-u", "critical", "-i", "dialog-warning", I18n.t("Quickshell не подходит к Qt", "Quickshell doesn't match Qt"), I18n.t("Собран под Qt ", "Built against Qt ") + m[1] + I18n.t(", а в системе ", ", the system has ") + m[2] + I18n.t(" — оболочка будет падать. ", " — the shell will crash. ") + fix]);
+                Quickshell.execDetached(["notify-send", "-a", "Yomi", "-u", "critical", "-i", "dialog-warning", I18n.t("Quickshell не подходит к Qt", "Quickshell doesn't match Qt"), I18n.t("Собран под Qt ", "Built against Qt ") + m[1] + I18n.t(", а в системе ", ", the system has ") + m[2] + I18n.t(" — оболочка будет падать. ", " — the shell will crash. ") + fix]);
             }
         }
     }

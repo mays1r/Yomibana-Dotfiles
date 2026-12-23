@@ -96,7 +96,7 @@ Column {
         PxText {
             width: parent.width
             wrapMode: Text.Wrap
-            text: I18n.t("Игра будет приостановлена; её прогресс сохранится для оригинальной темы angelOS.", "The game will pause; its progress remains saved for the original angelOS theme.")
+            text: I18n.t("Игра будет приостановлена; её прогресс сохранится для оригинальной темы Yomi.", "The game will pause; its progress remains saved for the original Yomi theme.")
         }
         PxText {
             width: parent.width

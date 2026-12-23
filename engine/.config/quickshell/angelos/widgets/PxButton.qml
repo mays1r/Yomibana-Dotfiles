@@ -103,6 +103,9 @@ Item {
     PxBox {
         anchors.fill: parent
         visible: !root.flatChrome && !root.barInk && !root.bare && root.settingsSkin === "classic" && (!root.flat || mouse.containsMouse || root.checked)
+        flat: root.settingsSkin === "classic" && !root.hell && !Theme.desktop10
+        cornerStep: flat ? Theme.u : 0
+        edgeColor: flat ? (root.checked || root.hovered ? Theme.accent : Theme.menuBorder) : Theme.edge
         sunken: root.down
         hell: root.hell
         // the light theme: a raised button stands on a one-pixel ink shadow, a pressed one sits on the paper

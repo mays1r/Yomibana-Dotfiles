@@ -709,7 +709,7 @@ Singleton {
             return "out";
         if (hell.limbo) {
             // nobody in the corner to say it: a notification (a draft line)
-            Quickshell.execDetached(["notify-send", "-a", "angelOS", I18n.t("Лимб", "Limbo"), I18n.t("Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт.", "Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the angel will find you.")]);
+            Quickshell.execDetached(["notify-send", "-a", "Yomi", I18n.t("Лимб", "Limbo"), I18n.t("Здесь никого нет. Отойди от компьютера — заблокируй экран минут на " + limboReturnMinutes + ", и ангел тебя найдёт.", "Nobody is here. Step away from the computer — lock the screen for " + limboReturnMinutes + " minutes, and the angel will find you.")]);
             return "limbo";
         }
         if (Novel.sceneBusy) {

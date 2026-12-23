@@ -355,7 +355,7 @@ Item {
                                     }
                                     SText {
                                         width: parent.width
-                                        text: I18n.t("Учётная запись angelOS", "angelOS Account")
+                                        text: I18n.t("Учётная запись Yomi", "Yomi Account")
                                         size: Serp.smallSize
                                         color: Serp.subtext0
                                     }

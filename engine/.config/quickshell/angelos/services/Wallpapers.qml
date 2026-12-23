@@ -18,7 +18,7 @@ import qs.config
 Singleton {
     id: root
 
-    readonly property string gallery: Config.home + "/Pictures/Yomibana/"
+    readonly property string gallery: Config.home + "/Pictures/Yomi/Schemes/"
     readonly property string editionWall: Theme.edition ? gallery + Config.appearance.flavor + ".jpg" : ""
     readonly property bool followsScheme: Config.wallpaper.followEdition && (Config.wallpaper.fallback || "").startsWith(gallery)
     onEditionWallChanged: Qt.callLater(syncEdition)
@@ -584,7 +584,7 @@ Singleton {
     // every big release brings its own (drawn by the author): Pictures/AngelOS/NN-name/ with a
     // release.json {number, codename, date, files}, put into ~/Pictures by the installer. A fresh
     // system shows the newest; a system with a picture of its own is asked once per release.
-    readonly property string releasesDir: picturesDir + "/AngelOS"
+    readonly property string releasesDir: picturesDir + "/Yomi"
     property var releases: []          // newest first: {number, codename, date, dir, walls: [{name, day, night}], main}
     readonly property var latestRelease: releases.length ? releases[0] : null
     // for the lists: a wallpaper shipped again with a later release is shown with that one only
@@ -595,7 +595,7 @@ Singleton {
         return latestRelease ? latestRelease.main : "";
     }
     function releaseLabel(r) {
-        return r ? "angelOS " + r.number + (r.codename ? " «" + r.codename + "»" : "") : "";
+        return r ? "Yomi " + r.number + (r.codename ? " «" + r.codename + "»" : "") : "";
     }
     function _offerRelease() {
         const r = latestRelease;
@@ -606,7 +606,7 @@ Singleton {
         const own = Config.wallpaper.fallback || Object.keys(Config.wallpaper.outputs || {}).length || Object.keys(Config.wallpaper.workspaces || {}).length;
         if (!own || !r.main)
             return;
-        releaseNotify.command = ["notify-send", "-a", "angelOS", "-i", "preferences-desktop-wallpaper", "--wait", "-A", "set=" + I18n.t("Поставить", "Set it"), "-A", "open=" + I18n.t("Посмотреть", "Show"), I18n.t("Новые обои: ", "New wallpapers: ") + releaseLabel(r), I18n.t("С этим релизом пришли его обои, сделанные для angelOS (" + r.walls.length + "). Твои обои останутся, пока не поставишь новые.", "This release brought its own wallpapers, made for angelOS (" + r.walls.length + "). Yours stay until you set the new ones.")];
+        releaseNotify.command = ["notify-send", "-a", "Yomi", "-i", "preferences-desktop-wallpaper", "--wait", "-A", "set=" + I18n.t("Поставить", "Set it"), "-A", "open=" + I18n.t("Посмотреть", "Show"), I18n.t("Новые обои: ", "New wallpapers: ") + releaseLabel(r), I18n.t("С этим релизом пришли его обои, сделанные для Yomi (" + r.walls.length + "). Твои обои останутся, пока не поставишь новые.", "This release brought its own wallpapers, made for Yomi (" + r.walls.length + "). Yours stay until you set the new ones.")];
         releaseNotify.running = true;
     }
     Process {
@@ -842,6 +842,23 @@ Singleton {
         hellScanner.running = true;
     }
 
+    // Migrate only the previous built-in defaults after Config has settled.
+    Timer {
+        running: Config.ready
+        interval: 1000
+        onTriggered: {
+            const w = Config.wallpaper;
+            if (w.yomiFoldersReady) return;
+            w.yomiFoldersReady = true;
+            const old = Config.home + "/Pictures/Yomibana/";
+            if (w.dir === "~/Pictures" || w.dir === "~/Pictures/AngelOS")
+                w.dir = "~/Pictures/Yomi";
+            if (Object.keys(Theme.editions).some(key => w.fallback === old + key + ".jpg"))
+                w.fallback = root.gallery + w.fallback.slice(old.length);
+            if (Config.bar.startLabel === "Yomibana" || Config.bar.startLabel === "angelOS")
+                Config.bar.startLabel = "Yomi";
+        }
+    }
     onHeavenDirChanged: scan()
     onHellOnChanged: scan()
     Component.onCompleted: {
@@ -1061,14 +1078,14 @@ Singleton {
     }
     Process {
         id: addPicker
-        command: ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--multi", "--remember", "wallpaper-add", I18n.t("angelOS — добавить обои", "angelOS — add wallpapers")].concat(root.wallFilters)
+        command: ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--multi", "--remember", "wallpaper-add", I18n.t("Yomi — добавить обои", "Yomi — add wallpapers")].concat(root.wallFilters)
         stdout: StdioCollector {
             onStreamFinished: root.importFiles(text.split("\n").filter(l => l !== ""))
         }
     }
     Process {
         id: dirPicker
-        command: ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--dir", "--start", root.heavenDir, I18n.t("angelOS — папка с обоями", "angelOS — the wallpaper folder")]
+        command: ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--dir", "--start", root.heavenDir, I18n.t("Yomi — папка с обоями", "Yomi — the wallpaper folder")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const d = text.trim();

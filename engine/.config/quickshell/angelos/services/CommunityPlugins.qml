@@ -315,7 +315,7 @@ Singleton {
                 Plugins.setLoadDir(r.id, r.loadDir);
                 root.message = I18n.t("Вернул прежнюю версию: ", "Back to the earlier version: ") + root._name(r.id) + (r.version ? " v" + r.version : "");
                 if (root.failed.includes(r.id))
-                    Quickshell.execDetached(["notify-send", "-a", "angelOS", "-i", "dialog-warning", I18n.t("Обновление плагина откатилось", "A plugin update was rolled back"), root.error]);
+                    Quickshell.execDetached(["notify-send", "-a", "Yomi", "-i", "dialog-warning", I18n.t("Обновление плагина откатилось", "A plugin update was rolled back"), root.error]);
             } catch (e) {
                 root.error = String(e);
             }
@@ -331,7 +331,7 @@ Singleton {
             return;
         Config.plugins.notifiedFor = ids;
         const names = updates.map(e => _name(e.id) + " " + e.version).join(", ");
-        notifier.command = ["notify-send", "-a", "angelOS", "-i", "system-software-update", "--wait", "-A", "update=" + I18n.t("Обновить", "Update"), "-A", "open=" + I18n.t("Подробнее", "Details"), I18n.t("Обновления плагинов: ", "Plugin updates: ") + updates.length, names];
+        notifier.command = ["notify-send", "-a", "Yomi", "-i", "system-software-update", "--wait", "-A", "update=" + I18n.t("Обновить", "Update"), "-A", "open=" + I18n.t("Подробнее", "Details"), I18n.t("Обновления плагинов: ", "Plugin updates: ") + updates.length, names];
         notifier.running = true;
     }
     Process {

@@ -69,7 +69,7 @@ Singleton {
     }
     Process {
         id: d10Ask
-        command: ["notify-send", "-a", "angelOS", "--wait", "-t", "60000", "-A", "keep=" + I18n.t("Оставить", "Keep"), "-A", "back=" + I18n.t("Вернуть прежний", "Put mine back"), "-A", "pick=" + I18n.t("Другие курсоры", "Other cursors"), I18n.t("Курсор как в Windows", "A Windows cursor"), I18n.t("В «Рабочем столе 10» стрелка теперь как в Windows. Сменить можно в Параметрах → Курсор.", "Desktop 10 now has Windows' arrow. Change it in Settings → Cursor.")]
+        command: ["notify-send", "-a", "Yomi", "--wait", "-t", "60000", "-A", "keep=" + I18n.t("Оставить", "Keep"), "-A", "back=" + I18n.t("Вернуть прежний", "Put mine back"), "-A", "pick=" + I18n.t("Другие курсоры", "Other cursors"), I18n.t("Курсор как в Windows", "A Windows cursor"), I18n.t("В «Рабочем столе 10» стрелка теперь как в Windows. Сменить можно в Параметрах → Курсор.", "Desktop 10 now has Windows' arrow. Change it in Settings → Cursor.")]
         stdout: StdioCollector {
             onStreamFinished: {
                 const a = text.trim();

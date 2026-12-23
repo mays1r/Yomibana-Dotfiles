@@ -21,7 +21,7 @@ Singleton {
     readonly property var presets: [
         {
             "id": "angelos",
-            "label": "angelOS",
+            "label": "Yomi",
             "fonts": ["", "", ""],
             "needs": []
         },
@@ -56,7 +56,7 @@ Singleton {
     function choices(role) {
         const out = [
             {
-                "label": I18n.t("Как в angelOS", "angelOS default"),
+                "label": I18n.t("Как в Yomi", "Yomi default"),
                 "value": ""
             }
         ];

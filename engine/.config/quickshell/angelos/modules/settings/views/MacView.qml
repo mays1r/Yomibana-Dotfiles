@@ -205,7 +205,7 @@ Item {
                         }
                         MacText {
                             width: parent.width
-                            text: I18n.t("Учётная запись angelOS", "angelOS Account")
+                            text: I18n.t("Учётная запись Yomi", "Yomi Account")
                             size: GoldenGate.smallSize
                             color: you.sel ? Qt.rgba(1, 1, 1, 0.8) : GoldenGate.secondaryLabel
                         }

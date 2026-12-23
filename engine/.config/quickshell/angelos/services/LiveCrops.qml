@@ -54,7 +54,7 @@ Singleton {
             return;
         }
         if (cardsModel.count >= 4) {
-            Quickshell.execDetached(["notify-send", "-a", "angelOS", I18n.t("Уже открыты четыре вырезки", "Four clips are already open"),
+            Quickshell.execDetached(["notify-send", "-a", "Yomi", I18n.t("Уже открыты четыре вырезки", "Four clips are already open"),
                 I18n.t("Уберите одну из них, чтобы добавить новую.", "Remove one to add another.")]);
             return;
         }

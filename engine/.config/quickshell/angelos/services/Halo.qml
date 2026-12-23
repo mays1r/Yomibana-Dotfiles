@@ -287,7 +287,7 @@ Singleton {
         case "dlDone":
             return ["folder-download", I18n.t("Скачано", "Downloaded"), StreamMode.onAir ? "" : d.name];
         case "updated":
-            return d.ok ? ["system-software-update", I18n.t("angelOS обновлена", "angelOS updated"), ""] : ["dialog-warning", I18n.t("Обновление не удалось", "The update failed"), Updates.failure];
+            return d.ok ? ["system-software-update", I18n.t("Yomi обновлена", "Yomi updated"), ""] : ["dialog-warning", I18n.t("Обновление не удалось", "The update failed"), Updates.failure];
         case "place":
             return ["view-pin", d.app + " → " + I18n.t("стол ", "desk ") + d.desk, ""];
         }

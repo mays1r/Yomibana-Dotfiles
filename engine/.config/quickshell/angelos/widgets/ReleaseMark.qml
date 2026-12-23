@@ -105,7 +105,7 @@ Item {
         Repeater {
             model: [
                 {
-                    "text": "angelOS " + (root.release ? root.release.number : ""),
+                    "text": "Yomi " + (root.release ? root.release.number : ""),
                     "kind": "tiny"
                 },
                 {

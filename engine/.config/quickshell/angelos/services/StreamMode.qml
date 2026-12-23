@@ -129,7 +129,7 @@ Singleton {
         if (Angel.present && !Angel.demon)
             Angel.say(text, [], 14000);
         else
-            Quickshell.execDetached(["notify-send", "-a", "angelOS", "-i", "camera-web", I18n.t("OBS и ангел", "OBS and the angel"), text]);
+            Quickshell.execDetached(["notify-send", "-a", "Yomi", "-i", "camera-web", I18n.t("OBS и ангел", "OBS and the angel"), text]);
     }
 
     // Settings → Streaming → OBS: connect again (a new port, OBS just started)

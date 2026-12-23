@@ -15,7 +15,7 @@ import qs.modules.serp  // serp-skin
 PanelWindow {
     id: win
 
-    readonly property bool wanted: Config.ready && Config.setup.complete && !Config.settingsUi.lookAsked && !Quickshell.env("ANGELOS_TEST") && Quickshell.env("ANGELOS_SETTINGS_OLD") !== "1" && Config.settingsUi.skin !== "goldengate" && !(Angel.demon && HellLook.settingsPick !== "")
+    readonly property bool wanted: false
     property bool later: false
     screen: Shell.focusedScreen
     visible: wanted && Shell.settingsOpen && !later && !StreamMode.active && !Shell.setupLocked && !Shell.locked

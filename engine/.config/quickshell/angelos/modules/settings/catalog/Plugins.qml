@@ -39,7 +39,7 @@ CatPage {
     }
     function originText(p) {
         if (Plugins.isCore(p))
-            return I18n.t("часть angelOS", "part of angelOS");
+            return I18n.t("часть Yomi", "part of Yomi");
         const o = CommunityPlugins.origin(p);
         return o === "bundled" ? I18n.t("встроенный", "bundled") : o === "community" ? I18n.t("из каталога", "from the catalog") : o === "github" ? "GitHub" : o === "zip" || o === "url" ? I18n.t("из zip", "from a zip") : I18n.t("свой", "your own");
     }

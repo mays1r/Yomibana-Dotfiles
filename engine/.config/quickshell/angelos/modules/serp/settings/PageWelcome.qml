@@ -6,7 +6,7 @@ import qs.modules.serp
 SPage {
     id: pg
     title: "Добро пожаловать"
-    subtitle: "Скин Serpantinum поверх angelOS"
+    subtitle: "Скин Serpantinum поверх Yomi"
 
     Rectangle {
         width: parent.width
@@ -33,7 +33,7 @@ SPage {
             }
             SText {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "angelOS · Serpantinum"
+                text: "Yomi · Serpantinum"
                 size: Serp.px(24)
                 black: true
             }
@@ -41,7 +41,7 @@ SPage {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                text: "Острова, док и палитры Serpantinum, а под ними всё то же angelOS: его службы, окна, ореол и ангел."
+                text: "Острова, док и палитры Serpantinum, а под ними всё то же Yomi: его службы, окна, ореол и ангел."
                 size: Serp.px(13)
                 color: Serp.subtext1
             }
@@ -61,7 +61,7 @@ SPage {
                     rowKey: "angelos"
                     primary: true
                     icon: "settings"
-                    label: "Настройки angelOS"
+                    label: "Настройки Yomi"
                     onClicked: {
                         Serp.settingsOpen = false;
                         Shell.openSettings("", "");

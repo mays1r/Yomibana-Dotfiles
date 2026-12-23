@@ -7,6 +7,11 @@ mkdir -p "$state"
 if [[ ${1:-} != serve ]]; then
     if ! [[ -x "$HOME/.local/bin/yomibana" ]]; then
         sh install.sh
+    elif [[ ! -f "$HOME/.local/share/yomibana-pixel/.config/quickshell/angelos/.yomi-version" ]]; then
+        sh install.sh --upgrade
+        if [[ -d "$state/runtime/yomi-pixel" ]]; then
+            HOME="$HOME/.local/share/yomibana-pixel" XDG_RUNTIME_DIR="$state/runtime/yomi-pixel" qs -c angelos ipc call angelos reload || true
+        fi
     fi
     echo 'Пароль noVNC — выполни cat ~/.yomibana-demo/password'
     if curl --noproxy '*' -fsS http://127.0.0.1:6080/vnc.html >/dev/null 2>&1; then exit 0; fi

@@ -36,7 +36,7 @@ SPage {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: Serp.px(2)
                     SText {
-                        text: "Serpantinum для angelOS"
+                        text: "Serpantinum для Yomi"
                         size: Serp.px(16)
                         black: true
                     }
@@ -53,7 +53,7 @@ SPage {
                 elide: Text.ElideNone
                 textFormat: Text.StyledText
                 linkColor: Serp.accent
-                text: "Вдохновлено оболочкой <b>Serpantinum</b> от ilyamiro (AGPL-3): " + "<a href=\"https://github.com/ilyamiro/serpantinum\">github.com/ilyamiro/serpantinum</a>. " + "Её облик собран здесь заново для angelOS: службы, окна, ореол и ангел остаются своими, " + "а скин отвечает только за панель, док, палитры и это окно."
+                text: "Вдохновлено оболочкой <b>Serpantinum</b> от ilyamiro (AGPL-3): " + "<a href=\"https://github.com/ilyamiro/serpantinum\">github.com/ilyamiro/serpantinum</a>. " + "Её облик собран здесь заново для Yomi: службы, окна, ореол и ангел остаются своими, " + "а скин отвечает только за панель, док, палитры и это окно."
                 size: Serp.px(13)
                 color: Serp.subtext1
                 onLinkActivated: link => Qt.openUrlExternally(link)

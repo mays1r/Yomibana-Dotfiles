@@ -52,7 +52,7 @@ CatPage {
         readonly property int picked: Programs.bloatPicked.length
         CatNote {
             dim: true
-            text: I18n.t("Что angelOS поставил, но сам не использует. Отметь ненужное и удали одной кнопкой; твои файлы останутся.", "What angelOS installed but doesn't use. Tick what you don't need and remove it; your files stay.")
+            text: I18n.t("Что Yomi поставил, но сам не использует. Отметь ненужное и удали одной кнопкой; твои файлы останутся.", "What Yomi installed but doesn't use. Tick what you don't need and remove it; your files stay.")
         }
         CatNote {
             present: !extras.st
@@ -269,7 +269,7 @@ CatPage {
         }
         CatChoice {
             label: I18n.t("Показать", "Show")
-            hint: I18n.t("«от автора» — то, что поставилось вместе с angelOS", "“the author's” is what came along with angelOS")
+            hint: I18n.t("«от автора» — то, что поставилось вместе с Yomi", "“the author's” is what came along with Yomi")
             model: [
                 {
                     "label": I18n.t("Всё", "All"),

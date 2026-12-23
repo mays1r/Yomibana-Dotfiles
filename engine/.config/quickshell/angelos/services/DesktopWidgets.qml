@@ -585,7 +585,7 @@ Singleton {
         if (picker.running)
             return;
         picking = uid + ":" + key;
-        picker.command = folder ? ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--dir", I18n.t("angelOS — папка для слайд-шоу", "angelOS — a folder for the slideshow")] : ["python3", Quickshell.shellDir + "/scripts/pick-file.py", I18n.t("angelOS — картинка на рабочий стол", "angelOS — a picture for the desktop"), I18n.t("Картинки и видео", "Pictures and videos"), "*.gif", "*.webp", "*.png", "*.apng", "*.mng", "*.jpg", "*.jpeg", "*.bmp", "*.svg", "*.avif", "*.mp4", "*.webm", "*.mkv", "*.mov"];
+        picker.command = folder ? ["python3", Quickshell.shellDir + "/scripts/pick-file.py", "--dir", I18n.t("Yomi — папка для слайд-шоу", "Yomi — a folder for the slideshow")] : ["python3", Quickshell.shellDir + "/scripts/pick-file.py", I18n.t("Yomi — картинка на рабочий стол", "Yomi — a picture for the desktop"), I18n.t("Картинки и видео", "Pictures and videos"), "*.gif", "*.webp", "*.png", "*.apng", "*.mng", "*.jpg", "*.jpeg", "*.bmp", "*.svg", "*.avif", "*.mp4", "*.webm", "*.mkv", "*.mov"];
         picker.running = true;
     }
     Process {

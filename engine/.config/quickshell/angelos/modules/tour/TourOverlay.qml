@@ -573,7 +573,7 @@ PanelWindow {
                     }
                     MiniRow {
                         icon: "chat"
-                        label: "https://github.com/MixaDoDs/AngelOS-Dotfiles"
+                        label: "https://github.com/mays1r/Yomibana-Dotfiles"
                     }
                     MiniRow {
                         icon: "chat"

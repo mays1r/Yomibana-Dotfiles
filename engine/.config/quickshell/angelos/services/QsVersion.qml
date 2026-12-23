@@ -39,7 +39,7 @@ Singleton {
         if (!outdated || !Config.ready || Quickshell.env("ANGELOS_TEST") === "1" || Config.system.qsWarned === found)
             return;
         Config.system.qsWarned = found;
-        Quickshell.execDetached(["notify-send", "-a", "angelOS", "-i", "dialog-warning", I18n.t("Устаревший Quickshell", "Quickshell is outdated"), advice]);
+        Quickshell.execDetached(["notify-send", "-a", "Yomi", "-i", "dialog-warning", I18n.t("Устаревший Quickshell", "Quickshell is outdated"), advice]);
     }
     // settings.json may come after the answer
     Connections {

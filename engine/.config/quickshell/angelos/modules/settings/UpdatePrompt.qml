@@ -61,7 +61,7 @@ PanelWindow {
         anchors.centerIn: parent
         width: Theme.u * 200
         height: titleHeight + col.implicitHeight + Theme.pad * 2 + Theme.u * 8
-        title: Updates.restored ? I18n.t("angelOS: прежняя версия ♡", "angelOS: the previous version ♡") : I18n.t("angelOS обновлён ♡", "angelOS is updated ♡")
+        title: Updates.restored ? I18n.t("Yomi: прежняя версия ♡", "Yomi: the previous version ♡") : I18n.t("Yomi обновлён ♡", "Yomi is updated ♡")
         icon: "download"
         onCloseClicked: win.answer(false)
 

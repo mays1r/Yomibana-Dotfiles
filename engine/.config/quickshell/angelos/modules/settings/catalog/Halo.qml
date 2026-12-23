@@ -22,7 +22,7 @@ CatPage {
             label: I18n.t("Цвет Нимба", "Halo colour")
             combo: true
             model: [
-                { label: I18n.t("По схеме Yomibana", "Yomibana scheme"), value: "scheme" },
+                { label: I18n.t("По схеме Yomi", "Yomi scheme"), value: "scheme" },
                 { label: I18n.t("Основной акцент", "Primary accent"), value: "primary" },
                 { label: I18n.t("Второй акцент", "Secondary accent"), value: "secondary" },
                 { label: I18n.t("Оригинальный", "Original"), value: "original" }
@@ -220,7 +220,7 @@ CatPage {
             combo: true
             hint: ({
                     "bar": I18n.t("как меню-бар Mac: у Нимба своя полоса, окна начинаются и остаются под ним; раскрытая карточка всё равно ложится поверх", "Like a Mac's menu bar: the Halo has a strip of its own, windows start and stay below it; the open card still lies over them"),
-                    "maximized": I18n.t("полосы нет: окна с заголовком angelOS встают до самого верха, заголовок обходит Нимб; браузер и окна со своим заголовком под Нимб не заезжают; это режим Desktop — в Ленте остаётся полоса", "No strip: windows with angelOS's title bar go up to the top, the bar steps around the Halo; the browser and windows with a title bar of their own keep clear of it; in Desktop only — in the Strip the Halo keeps a strip of its own"),
+                    "maximized": I18n.t("полосы нет: окна с заголовком Yomi встают до самого верха, заголовок обходит Нимб; браузер и окна со своим заголовком под Нимб не заезжают; это режим Desktop — в Ленте остаётся полоса", "No strip: windows with Yomi's title bar go up to the top, the bar steps around the Halo; the browser and windows with a title bar of their own keep clear of it; in Desktop only — in the Strip the Halo keeps a strip of its own"),
                     "hide": I18n.t("полосы нет: окно коснулось верха — Нимб прячется, подведи мышь к верхнему краю — вернётся; пока он спрятан, уведомления приходят в угол, а строка песни — в панель", "No strip: when a window touches the top the Halo hides; move the pointer to the top edge to bring it back; while it hides, notifications come to the corner and the song's line to the bar")
                 })[Config.halo.reserve ? Config.halo.windows : ""] || I18n.t("Нимб не занимает полосу и может перекрывать вкладки и заголовки окон.", "The Halo takes no space and may cover tabs and window titles.")
             model: [
@@ -411,7 +411,7 @@ CatPage {
         }
         CatToggle {
             label: I18n.t("Проценты загрузок", "Download percent")
-            hint: I18n.t("Проценты видны, если в браузер поставлено маленькое расширение angelOS.", "Percentages show once a small angelOS extension is in the browser.")
+            hint: I18n.t("Проценты видны, если в браузер поставлено маленькое расширение Yomi.", "Percentages show once a small Yomi extension is in the browser.")
             checked: Config.halo.browserBridge
             onToggled: c => Config.halo.browserBridge = c
         }

@@ -66,7 +66,7 @@ ShellRoot {
                 "text": String(Theme.text),
                 "accent": String(Theme.accent),
                 "font": Theme.fontTitle,
-                "label": I18n.t("angelOS загружается…", "angelOS is loading…")
+                "label": I18n.t("Yomi загружается…", "Yomi is loading…")
             });
             Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" "${3%/*}" && printf %s "$2" > "$3" && touch "$1/cover-ready"', "sh", run, look, Config.cacheDir + "/cover-look.json"]);
         }
