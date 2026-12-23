@@ -49,9 +49,9 @@ THEMES = {"pixel": "пиксельная тема", "macos": "тема macOS (Go
 EXTRA = ([(CONFIG.parent / "cfg/keybinds-common.kdl", "Общие для всех тем (cfg/keybinds-common.kdl)", False),
           # a binds block written by hand into the selector: both themes, read after the profile
           (keyprofile.SELECTOR, "Свои, для всех тем (cfg/keybinds.kdl, правятся в файле)", True)] if PROFILE else []) + [
-    (CONFIG.parent / "cfg/angelos-windows.kdl", "angelOS: Alt+Tab, лупа, мелок (Настройки → Окна, Клавиатура и мышь)", True),
-    (CONFIG.parent / "angelos.kdl", "angelOS: сгенерировано темой", True),
-    (CONFIG.parent / "cfg/angelos-laptop.kdl", "angelOS: клавиши ноутбука и Mod+P (Настройки → Клавиатура → Клавиши ноутбука)", True),
+    (CONFIG.parent / "cfg/angelos-windows.kdl", "Yomi: Alt+Tab, лупа, мелок (Настройки → Окна, Клавиатура и мышь)", True),
+    (CONFIG.parent / "angelos.kdl", "Yomi: сгенерировано темой", True),
+    (CONFIG.parent / "cfg/angelos-laptop.kdl", "Yomi: клавиши ноутбука и Mod+P (Настройки → Клавиатура → Клавиши ноутбука)", True),
 ]
 
 BIND = re.compile(

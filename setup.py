@@ -48,7 +48,7 @@ def stage(root):
         "settingsUi": {"look": "win11", "lookAsked": True, "skin": "classic"},
         "setup": {"complete": True, "gameAsked": True, "keyboardAsked": True,
                   "telemetry": "no", "introSeen": 99},
-        "wallpaper": {"dir": "~/Pictures/Yomi", "fallback": str(profile / "Pictures/Yomi/Schemes/argent.jpg"),
+        "wallpaper": {"yomiFoldersReady": True, "dir": "~/Pictures/Yomi", "fallback": str(profile / "Pictures/Yomi/Schemes/argent.jpg"),
                       "releaseMark": False, "releaseSeen": 99},
         "plugins": {"autoCheck": False},
         "updates": {"autoCheck": False, "paperSeen": 99},

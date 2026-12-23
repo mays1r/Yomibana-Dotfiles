@@ -269,7 +269,7 @@ Scope {
                         anchors.horizontalCenter: parent.horizontalCenter
                         color: "#ffffff"
                         kind: "big"
-                        text: root.p < 0.22 ? I18n.t("Вставьте диск 1…", "Please insert disc 1…") : root.p < 0.85 ? I18n.t("Читаю диск ANGEL (D:)…", "Reading disc ANGEL (D:)…") : I18n.t("Готово ♡", "Ready ♡")
+                        text: root.p < 0.22 ? I18n.t("Вставьте диск 1…", "Please insert disc 1…") : root.p < 0.85 ? I18n.t("Читаю диск YOMI (D:)…", "Reading disc YOMI (D:)…") : I18n.t("Готово ♡", "Ready ♡")
                     }
                     // chunky progress bar
                     Rectangle {

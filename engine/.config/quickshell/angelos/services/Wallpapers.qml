@@ -848,7 +848,7 @@ Singleton {
         interval: 1000
         onTriggered: {
             const w = Config.wallpaper;
-            if (w.yomiFoldersReady) return;
+            if (w.yomiFoldersReady || w.dir === "~/Pictures/Yomi") return;
             w.yomiFoldersReady = true;
             const old = Config.home + "/Pictures/Yomibana/";
             if (w.dir === "~/Pictures" || w.dir === "~/Pictures/AngelOS")

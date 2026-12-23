@@ -12,7 +12,7 @@ binds {
     Mod+B                               repeat=false hotkey-overlay-title="Open Browser" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos browser"; }
 
     // ─── angelOS ───
-    Mod+Alt+Space                       repeat=false allow-inhibiting=false hotkey-overlay-title="angelOS: программы (лаунчер; ⌘Пробел — Spotlight)" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos open launcher"; }
+    Mod+Alt+Space                       repeat=false allow-inhibiting=false hotkey-overlay-title="Yomi: программы (лаунчер; ⌘Пробел — Spotlight)" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos open launcher"; }
 
     // Please set the text editor of your choice.
     // Mod+Shift+E                               hotkey-overlay-title="Open Text Editor: Zed" { spawn "zed"; }
@@ -103,7 +103,7 @@ binds {
     Mod+Alt+M                           hotkey-overlay-title="Развернуть окно до краёв" { maximize-window-to-edges; }
 
     // ─── Screenshots (Win+Shift+S style) ───
-    Mod+Alt+I                           repeat=false hotkey-overlay-title="angelOS: мини-браузер — спрятать / вернуть" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos islandToggle"; }
+    Mod+Alt+I                           repeat=false hotkey-overlay-title="Yomi: мини-браузер — спрятать / вернуть" { spawn-sh "exec ~/.config/quickshell/angelos/bin/angelos islandToggle"; }
     Mod+Z                               repeat=false hotkey-overlay-title="Лупа у курсора" { spawn "angelos" "ipc" "call" "angelos" "lens" "toggle"; }
 
     // Use this when a fullscreen app blocks your keybinds.

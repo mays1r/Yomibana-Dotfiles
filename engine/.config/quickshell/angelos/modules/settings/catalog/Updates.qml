@@ -55,7 +55,7 @@ CatPage {
             CatBox {
                 // stopped before the snapshot: nothing was changed, but say where, why and what next
                 Column {
-                    visible: Updates.lastRun === "failed" && !Updates.canRestore && !!Updates.failure
+                    visible: (Updates.lastRun === "failed" || Updates.lastRun === "restore-failed") && !!Updates.failure
                     width: parent.width
                     spacing: Theme.u * 2
                     PxText {
@@ -104,6 +104,13 @@ CatPage {
                         enabled: !Updates.busy && !Updates.blocked
                         text: Updates.state === "updating" ? I18n.t("обновляю…", "updating…") : I18n.t("Обновить", "Update")
                         onClicked: Updates.update()
+                    }
+                    PxButton {
+                        visible: Updates.canRestore
+                        enabled: !Updates.busy
+                        icon: "refresh"
+                        text: I18n.t("Вернуть предыдущую версию", "Restore previous version")
+                        onClicked: Updates.restore()
                     }
                     PxButton {
                         visible: Updates.needsRestart

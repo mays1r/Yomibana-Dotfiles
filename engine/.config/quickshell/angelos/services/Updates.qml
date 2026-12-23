@@ -226,6 +226,7 @@ Singleton {
     }
     Process {
         id: lastReader
+        running: true
         command: ["python3", root.script, "--last"]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -244,7 +245,7 @@ Singleton {
                         conf.push(parts.join(" "));
                 }
                 // a runner result from this session is newer than the record it is read with
-                if (root.busy)
+                if (root.busy && root.state !== "checking")
                     return;
                 const bad = status === "failed" || status === "started" || status === "restore-failed";
                 root.lastStatus = status;
