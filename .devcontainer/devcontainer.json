@@ -5,7 +5,7 @@
   "runArgs": ["--shm-size=512m"],
   "forwardPorts": [6080],
   "portsAttributes": {
-    "6080": {"label": "Yomibana Pixel", "onAutoForward": "openBrowser"},
+    "6080": {"label": "Yomibana Pixel", "onAutoForward": "notify"},
     "5901": {"onAutoForward": "ignore"}
   },
   "postStartCommand": "bash .devcontainer/start.sh"
