@@ -1,5 +1,5 @@
-"""Install into private, explicit Yomibana paths. Nothing else is managed."""
-from datetime import datetime
+"""Install Yomibana as a self-contained Pixel HOME. No system changes."""
+import json
 import os
 from pathlib import Path
 import shutil
@@ -8,97 +8,89 @@ import sys
 import tempfile
 
 source = Path(__file__).resolve().parent
-home = Path.home()
-share = home / ".local/share/yomibana"
-config = home / ".config/yomibana"
-state = home / ".local/state/yomibana"
-cli = home / ".local/bin/yomibana"
-mark = ".yomibana-standalone-v1"
+engine = source / "engine"
+profile = Path.home() / ".local/share/yomibana-pixel"
+cli = Path.home() / ".local/bin/yomibana"
 os.umask(0o077)
 
 
-def require(ok, message):
-    if not ok:
-        raise SystemExit(message)
+def stage(root):
+    for name in ("niri", "quickshell", "kitty", "fastfetch", "btop", "foot", "alacritty",
+                 "gtk-3.0", "gtk-4.0"):
+        shutil.copytree(engine / ".config" / name, root / ".config" / name, symlinks=True)
+    for name in (".local/bin", ".local/share/fonts", ".local/share/icons", "Pictures/AngelOS", "LICENSES"):
+        shutil.copytree(engine / name, root / name, symlinks=True)
+    for name in ("LICENSE", "THIRD-PARTY.md"):
+        shutil.copyfile(engine / name, root / name)
+    for version in ("gtk-3.0", "gtk-4.0"):
+        gtk = root / ".config" / version
+        bookmarks = ["Pictures", "Videos", "Documents", "Downloads", "Music", "Desktop", "Pictures/Screenshots"]
+        (gtk / "bookmarks").write_text("".join(f"{(profile / name).as_uri()} {Path(name).name}\n" for name in bookmarks))
+        ini = gtk / "settings.ini"
+        ini.write_text(ini.read_text().replace("angelOS-Win10-dark", "pixora-dark").replace("We10XOS", "Adwaita"))
+    shutil.copytree(source / "art", root / "Pictures/Yomibana")
+    for name in (".cache", ".local/state/angelos", "Pictures/Screenshots", "Videos", "Downloads", "Desktop", "Music",
+                 "Documents", ".config/angelos"):
+        (root / name).mkdir(parents=True, exist_ok=True)
+    (root / ".local/bin/angelos").symlink_to("../../.config/quickshell/angelos/bin/angelos")
+    shutil.copy2(source / "bin/yomibana", root / "launch")
+    (root / "launch").chmod(0o700)
+    settings = {
+        "appearance": {"language": "ru", "mode": "dark", "dayLook": "scheme", "flavor": "argent",
+                       "opacity": 0.90, "motion": "full", "blur": True},
+        "bar": {"edge": "bottom", "startLabel": "Yomibana", "logoEmblem": "edition", "logoText": False},
+        "power": {"eco": "off"},
+        "settingsUi": {"look": "win11", "lookAsked": True, "skin": "classic"},
+        "setup": {"complete": True, "gameAsked": True, "keyboardAsked": True,
+                  "telemetry": "no", "introSeen": 99},
+        "wallpaper": {"fallback": str(profile / "Pictures/Yomibana/argent.jpg"),
+                      "releaseMark": False, "releaseSeen": 99},
+        "plugins": {"autoCheck": False},
+        "updates": {"autoCheck": False, "paperSeen": 99},
+        "game": {"enabled": False}, "quickshare": {"enabled": False},
+        "system": {"phoneLink": False, "askpass": False}
+    }
+    (root / ".config/angelos/settings.json").write_text(json.dumps(settings, indent=2))
+    niri = root / ".config/niri"
+    shutil.copyfile(niri / "config-plain.kdl", niri / "config.kdl")
+    (niri / "cfg/autostart.kdl").write_text('spawn-at-startup "qs" "-c" "angelos" "-n"\n')
+    for path in (niri / "cfg/input.kdl", niri / "cfg/misc.kdl", *(root / ".config/fastfetch").glob("*.jsonc")):
+        data = path.read_text().replace("@KB_LAYOUT@", "us,ru,ua").replace("@KB_OPTIONS@", "grp:alt_shift_toggle")
+        data = "\n".join(line for line in data.splitlines() if not line.strip().startswith('PATH "'))+"\n"
+        path.write_text(data.replace("@HOME@", str(profile)))
+    subprocess.run(["niri", "validate", "-c", niri / "config.kdl"], check=True)
+    (root / ".yomibana-pixel-v2").touch()
 
 
-def install():
+def install(check):
     required = ("niri", "qs", "dbus-run-session", "kitty", "xdg-open")
     missing = [exe for exe in required if not shutil.which(exe)]
-    require(not missing, "Не установлено: " + ", ".join(missing))
-    for dest in (share, config, cli, state / "desktop.json"):
-        require(not os.path.lexists(dest), f"Уже существует {dest}. Установка остановлена.")
-    require(not state.is_symlink(), "Папка состояния является ссылкой.")
-    paths = ("bin", "config", "desktop", "kitty", "fastfetch", "full")
-    for rel in paths:
-        d = source / rel
-        require(d.is_dir() and not d.is_symlink() and not any(f.is_symlink() for f in d.rglob("*")),
-                "Проверь папку " + rel)
-    subprocess.run(["niri", "validate", "-c", source / "config/niri.kdl"], check=True)
-    if sys.argv[1:] == ["--check"]:
-        print("Проверка пройдена. Изменений нет.")
-        return
-    for path in (share.parent, config.parent, state, cli.parent):
-        path.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=share.parent) as a, tempfile.TemporaryDirectory(dir=config.parent) as b:
-        stage = Path(a) / "desktop-kit"
-        conf = Path(b) / "settings"
-        stage.mkdir()
-        for rel in paths:
-            shutil.copytree(source / rel, conf if rel == "config" else stage / rel)
-        engine = source / "vendor/angelos"
-        for name in (".config/quickshell", ".config/niri", ".config/kitty", ".config/fastfetch",
-                     ".config/btop", ".config/foot", ".config/alacritty", ".local/bin",
-                     ".local/share/fonts", ".local/share/icons", "Pictures/AngelOS", "LICENSES"):
-            shutil.copytree(engine / name, stage / "engine" / name, symlinks=True)
-        for name in ("LICENSE","THIRD-PARTY.md"):
-            shutil.copyfile(engine / name,stage / "engine" / name)
-        shutil.copyfile(source / "setup.py", stage / "setup.py")
-        (stage / "bin/yomibana").chmod(0o700)
-        for folder in (stage, conf):
-            (folder / mark).write_text("Yomibana\n")
-        stage.rename(share)
+    if missing:
+        sys.exit("Не установлено: " + ", ".join(missing))
+    for dest in (profile, cli):
+        if os.path.lexists(dest):
+            sys.exit(f"Путь занят: {dest}. См. обновление в README.")
+    if not check:
+        profile.parent.mkdir(parents=True, exist_ok=True)
+        cli.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=None if check else profile.parent) as d:
+        root = Path(d) / "profile"
+        stage(root)
+        if check:
+            print("Проверка пройдена.")
+            return
+        root.rename(profile)
         try:
-            conf.rename(config)
-            try:
-                cli.symlink_to(share / "bin/yomibana")
-            except BaseException:
-                config.rename(conf)
-                raise
+            cli.symlink_to(profile / "launch")
         except BaseException:
-            share.rename(stage)
+            profile.rename(root)
             raise
-    print("Yomibana Full в окне: ~/.local/bin/yomibana full-preview")
-    print("Standalone. Открыть в окне: ~/.local/bin/yomibana preview")
-    print("Запустить со свободного TTY: ~/.local/bin/yomibana start")
-
-
-def uninstall():
-    require(not os.environ.get("YOMIBANA_SESSION"), "Сначала выйди из сеанса Yomibana.")
-    require(cli.is_symlink() and cli.readlink() == share / "bin/yomibana", "Ссылка на команду изменена.")
-    require(not state.is_symlink(), "Папка состояния является ссылкой.")
-    for path in (config, share):
-        require(not path.is_symlink() and (path / mark).is_file(), "Незнакомый путь: " + str(path))
-    backup = state / ("backup-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f"))
-    backup.mkdir(parents=True)
-    print("Файлы сохраняются в", backup)
-    shutil.move(str(config), backup / "config")
-    if (state / "desktop.json").is_file():
-        shutil.move(str(state / "desktop.json"), backup / "desktop.json")
-    shutil.move(str(share), backup / "share")
-    cli.unlink()
-    if (home / ".local/share/yomibana-full").exists():
-        print("Профиль Full с личными файлами сохранён в ~/.local/share/yomibana-full")
+    print("Запуск в окне: ~/.local/bin/yomibana preview")
 
 
 if __name__ == "__main__":
-    require(os.getuid() != 0, "Запускай от обычного пользователя, без sudo.")
-    try:
-        if sys.argv[1:] == ["uninstall"]:
-            uninstall()
-        elif sys.argv[1:] in ([], ["--check"]):
-            install()
-        else:
-            sys.exit("sh install.sh [--check]")
-    except (OSError, subprocess.CalledProcessError) as error:
-        sys.exit(str(error))
+    if os.getuid() == 0 or os.getenv("YOMIBANA_FULL"):
+        sys.exit("Запускай из обычного профиля без sudo.")
+    if sys.argv[1:] not in ([], ["--check"]):
+        sys.exit("sh install.sh [--check]")
+    install("--check" in sys.argv)

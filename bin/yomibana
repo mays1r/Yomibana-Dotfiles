@@ -1,107 +1,55 @@
 #!/usr/bin/env python3
-"""Entry point for a separate niri desktop."""
-import json
+"""Launch the private Yomibana Pixel session."""
+from datetime import datetime
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
-home = Path.home()
-base = home / ".local/share/yomibana"
-config = home / ".config/yomibana"
-state = home / ".local/state/yomibana/desktop.json"
-shell = ["qs", "-p", str(base / "desktop")]
-args = sys.argv[1:]
-cmd = args[0] if args else "help"
-themes = ("sakura", "neko", "eclipse")
+profile = Path.home() / ".local/share/yomibana-pixel"
+cli = Path.home() / ".local/bin/yomibana"
 
 
-def execute(*argv):
-    os.execvp(argv[0], argv)
+def launch(mode):
+    if os.getenv("YOMIBANA_FULL"):
+        sys.exit("Сеанс уже запущен.")
+    if profile.is_symlink() or not (profile / ".yomibana-pixel-v2").is_file():
+        sys.exit("Проверь профиль Yomibana Pixel.")
+    if mode == "uninstall":
+        if not cli.is_symlink() or cli.readlink() != profile / "launch":
+            sys.exit("Ссылка изменена.")
+        dest = profile.with_name(profile.name + datetime.now().strftime("-backup-%Y%m%d-%H%M%S-%f"))
+        profile.rename(dest)
+        cli.unlink()
+        print("Профиль сохранён в", dest)
+        return
+    if mode not in ("full", "full-preview", "full-check"):
+        sys.exit("yomibana start | preview | doctor | uninstall")
+    nested = bool(os.getenv("WAYLAND_DISPLAY") or os.getenv("DISPLAY"))
+    if mode != "full-check" and nested != (mode == "full-preview"):
+        sys.exit("full запускается из TTY, full-preview из графического сеанса.")
+    kdl = profile / ".config/niri/config.kdl"
+    if mode == "full-check":
+        subprocess.run(["niri","validate","-c",kdl],check=True)
+        print(profile)
+        return
+    runtime = Path(os.environ["XDG_RUNTIME_DIR"])
+    display = os.getenv("WAYLAND_DISPLAY")
+    if display:
+        os.environ["WAYLAND_DISPLAY"] = str(runtime / display)
+    private = runtime / "yomi-pixel"
+    private.mkdir(mode=0o700,exist_ok=True)
+    if private.is_symlink() or private.stat().st_uid != os.getuid():
+        sys.exit("Недопустимый каталог сеанса")
+    for key in ("NIRI_SOCKET","QS_CONFIG_PATH","QS_CONFIG_NAME","XDG_CONFIG_HOME","XDG_DATA_HOME","XDG_CACHE_HOME","XDG_STATE_HOME","KITTY_CONFIG_DIRECTORY"):
+        os.environ.pop(key,None)
+    os.environ.update(HOME=str(profile),XDG_RUNTIME_DIR=str(private),YOMIBANA_FULL="1",
+                      PATH=str(profile / ".local/bin")+":"+os.environ["PATH"],
+                      PIPEWIRE_RUNTIME_DIR=str(runtime),PULSE_SERVER="unix:"+str(runtime/"pulse/native"))
+    os.chdir(profile)
+    os.execlp("dbus-run-session","dbus-run-session","--","niri","-c",str(kdl))
 
 
-def chapter():
-    try:
-        name = json.loads(state.read_text()).get("chapter")
-        if name in themes:
-            return name
-    except (ValueError, OSError, AttributeError):
-        pass
-    return "sakura"
-
-
-def require_session():
-    if not os.getenv("NIRI_SOCKET") or os.getenv("YOMIBANA_SESSION") not in ("login", "preview"):
-        sys.exit("Выполни команду в сеансе Yomibana.")
-
-
-def main():
-    if cmd in ("full", "full-preview", "full-check"):
-        execute("python3",str(base / "full/session.py"),cmd)
-    elif cmd == "doctor":
-        subprocess.run(["niri", "validate", "-c", config / "niri.kdl"], check=True)
-        for exe in ("niri", "qs", "kitty", "wpctl", "playerctl", "brightnessctl", "fastfetch",
-                    "mako", "notify-send", "xdg-open", "swaylock", "pavucontrol", "zenity"):
-            print(f"{exe:16} {shutil.which(exe) or '—'}")
-    elif cmd in ("start", "preview"):
-        nested = bool(os.getenv("DISPLAY") or os.getenv("WAYLAND_DISPLAY"))
-        if cmd == "start" and nested:
-            sys.exit("Запусти start из свободного TTY. Для запуска в окне используй preview.")
-        if cmd == "preview" and not nested:
-            sys.exit("Для preview нужна графическая сессия.")
-        os.environ["YOMIBANA_SESSION"] = "preview" if nested else "login"
-        if not nested:
-            os.environ["XDG_CURRENT_DESKTOP"] = "niri"
-            os.environ["XDG_SESSION_TYPE"] = "wayland"
-        os.environ.pop("NIRI_SOCKET", None)
-        (home / "Pictures/Yomibana").mkdir(parents=True, exist_ok=True)
-        launch = ["niri", "-c", str(config / "niri.kdl")]
-        # A private bus keeps notifications and the system tray separate.
-        execute("dbus-run-session", "--", *launch)
-    elif cmd in ("shell", "restart"):
-        require_session()
-        if cmd == "restart":
-            subprocess.run([*shell, "kill"], check=False)
-        if cmd == "shell" and shutil.which("mako"):
-            subprocess.Popen(["mako", "-c", config / "mako.conf"])
-        execute(*shell, "-n")
-    elif cmd == "terminal":
-        os.environ["KITTY_CONFIG_DIRECTORY"] = str(base / "kitty")
-        execute("kitty", "--config", str(base / "kitty" / (chapter() + ".conf")))
-    elif cmd == "info":
-        execute("fastfetch", "--config", str(base / "fastfetch/yomi.jsonc"),
-                "--file", str(base / "fastfetch/flower.txt"))
-    elif cmd == "lock":
-        require_session()
-        if os.environ["YOMIBANA_SESSION"] == "preview":
-            sys.exit("Блокировка доступна только в основном сеансе.")
-        execute("swaylock", "--config", str(config / "swaylock.conf"), "--image",
-                str(base / "desktop/art" / (chapter() + ".png")))
-    elif cmd == "confirm" and args[1:] in (["reboot"], ["poweroff"]):
-        require_session()
-        if os.environ["YOMIBANA_SESSION"] != "login":
-            sys.exit("В окне предпросмотра управление питанием отключено.")
-        question = "Перезагрузить компьютер?" if args[1] == "reboot" else "Выключить компьютер?"
-        if subprocess.run(["zenity", "--question", "--title=Yomibana", "--text=" + question,
-                           "--default-cancel"]).returncode == 0:
-            execute("systemctl", args[1])
-    elif cmd in ("apps", "menu", "next", "widget", "status", "theme", "motion"):
-        require_session()
-        if cmd == "theme" and (len(args) != 2 or args[1] not in themes):
-            sys.exit("yomibana theme sakura|neko|eclipse")
-        if cmd == "motion" and (len(args) != 2 or args[1] not in ("full", "calm", "off")):
-            sys.exit("yomibana motion full|calm|off")
-        execute(*shell, "ipc", "call", "yomibana", *args)
-    elif cmd == "uninstall":
-        execute("python3", str(base / "setup.py"), "uninstall")
-    else:
-        print("yomibana full | full-preview | full-check | start | preview | doctor | menu | apps | widget | next | status | terminal | info")
-        print("yomibana theme sakura|neko|eclipse   •   yomibana motion full|calm|off")
-        print("yomibana lock | restart | uninstall")
-
-
-try:
-    main()
-except (OSError, subprocess.CalledProcessError) as exc:
-    sys.exit("Yomibana · " + str(exc))
+if __name__ == "__main__":
+    mode = sys.argv[1] if len(sys.argv) == 2 else "help"
+    launch({"start": "full", "preview": "full-preview", "doctor": "full-check"}.get(mode, mode))

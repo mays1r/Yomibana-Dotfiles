@@ -1,45 +1,36 @@
-# Yomibana · 夜花
+# Yomibana Pixel · 夜花
 
-Аниме-дотфайлы для **Arch Linux и CachyOS** на niri + Quickshell. В режиме **Full** работает оболочка AngelOS с нижней панелью Pixel. Цветок открывает три темы Yomibana, регулировку анимаций и таймер фокуса. Правая кнопка мыши переключает тему.
+Дотфайлы для **CachyOS и Arch Linux** на niri и Quickshell. Основа — [AngelOS Pixel](https://github.com/MixaDoDs/AngelOS-Dotfiles/tree/58216c915228ff14fb7e1d63889cfc2cdc87ab7e) с нижней панелью и штатными сочетаниями клавиш. В Yomibana пять цветовых схем. У каждой свои светлая и тёмная палитры, рисунок на кнопке «Пуск», оформление окон, панели и Нимба.
 
-![Eclipse с открытым меню Yomibana Full](docs/full-eclipse.png)
+![Argent · рабочий стол с нижней панелью и Нимбом](docs/argent.png)
 
-| [Sakura · Последний поезд](docs/full.png) | [Neko · Кафе после дождя](docs/full-neko.png) |
+| [Cinder · угли и закатное золото](docs/cinder.png) | [Vesper · кармин и тёмная слива](docs/vesper.png) |
 | --- | --- |
-| ![Sakura](docs/full.png) | ![Neko](docs/full-neko.png) |
+| ![Cinder](docs/cinder.png) | ![Vesper](docs/vesper.png) |
+| [Praline · сливки и клубника](docs/praline.png) | [Ramune · розовый и голубой лёд](docs/ramune.png) |
+| ![Praline](docs/praline.png) | ![Ramune](docs/ramune.png) |
 
-## Запуск Full
+Иллюстрации [David Revoy, Pepper & Carrot](art/README.md) под [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Оригиналы от 2560×1600 до 4200×2625. Скриншоты сняты во вложенном niri 26.04 с Quickshell 0.3.2.
 
-Установи [зависимости](docs/guide.md). Если Yomibana уже установлена, см. [обновление](docs/guide.md#обновление).
+## Где всё переключается
 
-```sh
-git clone https://github.com/mays1r/Yomibana-Dotfiles.git
-cd Yomibana-Dotfiles
-sh install.sh --check
-sh install.sh
-~/.local/bin/yomibana full-check
-~/.local/bin/yomibana full-preview
-```
+**Super+S → Персонализация → Тема → Цветовая схема**. На первом запуске выбрана Argent. Обычные схемы AngelOS остаются в том же списке. Для светлого варианта выбери режим «Светлая» и оставь «Интерфейс днём» по цветовой схеме.
 
-Для запуска с TTY закрой предпросмотр и выполни `~/.local/bin/yomibana full`. В окне используй Alt вместо Super. **Super+Y** открывает меню, **Super+Shift+Y** меняет тему, **Super+Ctrl+Y** управляет виджетом часов, **Super+Shift+E** завершает сеанс с подтверждением.
+| [Настройки в Vesper](docs/settings-dark.png) | [Настройки в Praline](docs/settings-light.png) |
+| --- | --- |
+| ![Тёмные настройки](docs/settings-dark.png) | ![Светлые настройки](docs/settings-light.png) |
 
-Full использует собственный домашний каталог `~/.local/share/yomibana-full`. Внутри него приложения видят отдельные настройки и документы. Системные службы и устройства остаются общими. Команды питания в Full могут затронуть весь компьютер, в том числе при предпросмотре.
+- **Нимб → Облик → Цвет Нимба** — [по схеме, основной акцент, второй акцент или оригинал](docs/halo.png). Анимации, кот и музыкальные эффекты работают как в Pixel.
+- **Обои цветовой схемы** меняют только общий фон. Отключи переключатель, чтобы закрепить картинку. Свой фон вне `~/Pictures/Yomibana` сохраняется при смене схемы. Выборы для отдельных экранов и рабочих столов имеют приоритет.
+- **Панель задач → Значок → По схеме** возвращает эмблему темы. Можно выбрать любую штатную.
+- **Super+Shift+Return** открывает обои, **Super+T** запускает Kitty, **Super+Slash** показывает подсказки. В окне niri вместо Super используй Alt.
 
-В [vendor/angelos](vendor/angelos) сохранён полный снимок [MixaDoDs/AngelOS-Dotfiles](https://github.com/MixaDoDs/AngelOS-Dotfiles/tree/58216c915228ff14fb7e1d63889cfc2cdc87ab7e) с [лицензией](vendor/angelos/LICENSE) и [условиями сторонних компонентов](vendor/angelos/THIRD-PARTY.md). Изменения Yomibana находятся в [full](full). Запускай установщик из корня Yomibana. Вложенный установщик AngelOS рассчитан на изменение основного профиля.
+## Установка
 
-## Standalone
-
-Самостоятельный рабочий стол для Arch Linux и CachyOS на **niri + Quickshell**. Внизу — панель с рабочими столами, приложениями и треем. Нажми на цветок, чтобы сменить тему или включить таймер на 25 или 50 минут.
-
-![Yomibana в теме Sakura — панель, часы и выбор темы](docs/sakura.png)
-
-**Sakura** — последний поезд на закате. **[Neko](docs/neko.png)** — ночное кафе под дождём. **[Eclipse](docs/eclipse.png)** — рыцарь и багровое затмение. Вместе с обоями меняются цвета панели, часов, рамок окон и новых окон Kitty.
-
-### Попробовать Standalone в окне
-
-Установи [зависимости](docs/guide.md), затем выполни в терминале графического сеанса следующие команды.
+Запускай из обычного профиля. Проверь наличие базовых пакетов. Если Qt Multimedia уже настроен с другим бэкендом, оставь его. Для дополнительных функций см. [список компонентов AngelOS](engine/packages/angelos.txt).
 
 ```sh
+sudo pacman -S --needed git niri quickshell python kitty dbus xdg-utils qt6-5compat qt6-imageformats qt6-multimedia qt6-multimedia-ffmpeg libjpeg-turbo jq
 git clone https://github.com/mays1r/Yomibana-Dotfiles.git
 cd Yomibana-Dotfiles
 sh install.sh --check
@@ -47,16 +38,32 @@ sh install.sh
 ~/.local/bin/yomibana preview
 ```
 
-Для отдельного сеанса войди в свободный TTY и запусти `~/.local/bin/yomibana start`. Установщик работает без sudo. Конфигурация niri лежит в `~/.config/yomibana/`. Текущий конфиг niri остаётся на месте.
+Для звука пригодятся PipeWire и WirePlumber, для клавиш ноутбука и мультимедиа — brightnessctl и playerctl, для буфера и снимков — wl-clipboard, cliphist, grim и slurp. Сохрани уже работающий звуковой стек. Раскладки по умолчанию — US, RU, UA с Alt+Shift.
 
-| Клавиши | Действие |
-| --- | --- |
-| Super + Space | Поиск приложений |
-| Super + Y | Темы и фокус |
-| Super + Shift + Y | Следующая тема |
-| Super + T | Терминал Kitty |
-| Super + Shift + E | Выйти с подтверждением |
+Закрой окно предпросмотра перед отдельным запуском. Со свободного TTY выполни `~/.local/bin/yomibana start`. Проверка конфигурации — `~/.local/bin/yomibana doctor`. Старые имена команд `full-preview`, `full` и `full-check` тоже работают.
 
-В окне предпросмотра используй **Alt** вместо Super. [Зависимости, остальные клавиши и удаление](docs/guide.md)
+**Профиль** живёт в `~/.local/share/yomibana-pixel`. Внутри сеанса это домашний каталог, включая документы, приложения и их настройки. Компоненты используют внутренние имена AngelOS для совместимости. Системные устройства, питание и часть служб общие. В предпросмотре команды выключения и перезагрузки действуют на компьютер. Для выхода из окна закрой его средствами основного рабочего стола.
 
-Скриншоты сняты в запущенном вложенном сеансе niri 26.04 с Quickshell 0.3.2.
+### Обновление с прошлой версии
+
+Выйди из Yomibana. В обычном сеансе перейди в каталог существующего клона. Команду удаления выполняй только для ранее установленной Yomibana.
+
+```sh
+git pull --ff-only
+~/.local/bin/yomibana uninstall
+sh install.sh --check
+sh install.sh
+~/.local/bin/yomibana preview
+```
+
+Старый Full остаётся в `~/.local/share/yomibana-full`. Копия Standalone лежит в `~/.local/state/yomibana/backup-*`. Перенеси нужные документы вручную. При удалении Pixel команда `~/.local/bin/yomibana uninstall` сохраняет весь профиль рядом в `yomibana-pixel-backup-*`. Ссылки на прошлые версии — [Full v1](https://github.com/mays1r/Yomibana-Dotfiles/tree/yomibana-full-v1) и [Standalone v1](https://github.com/mays1r/Yomibana-Dotfiles/tree/yomibana-standalone-v1).
+
+## Что изменено в исходниках
+
+[Оболочка](engine/.config/quickshell/angelos) включает [палитры](engine/.config/quickshell/angelos/config/Theme.qml), [GLSL-шейдеры](engine/.config/quickshell/angelos/shaders), [шаблоны оформления приложений](engine/.config/quickshell/angelos/templates) и [настройки](engine/.config/quickshell/angelos/modules/settings/catalog). Исходные [профили клавиш](engine/.config/niri/cfg) сохранены. Используй только корневой установщик Yomibana. Скрипт внутри engine предназначен для установки AngelOS в основной профиль.
+
+Для i3-1215U с Intel UHD сокращены SVG-описания значков, устранен полный сброс их кеша при заполнении и исправлена циклическая зависимость ширины индикатора рабочих столов. Размытие, переходы и штатные шейдеры сохранены. Автоэкономия отключена в новом профиле, её можно включить для работы от батареи. Тесты — `python3 tests/install.py` и `node tests/icons.mjs`.
+
+Проверен оконный запуск. Сеанс на физическом TTY, энергопотребление, звук, порталы и устройства конкретного ноутбука требуют проверки на месте. В профиль не ставятся драйверы, экран входа и системные службы AngelOS. Игра выключена по умолчанию.
+
+[Лицензия AngelOS](engine/LICENSE) · [Сторонние компоненты](engine/THIRD-PARTY.md) · [Авторы и источники обоев](art/README.md)
