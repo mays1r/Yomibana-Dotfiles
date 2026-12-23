@@ -29,7 +29,7 @@ def install():
     for dest in (share, config, cli, state / "desktop.json"):
         require(not os.path.lexists(dest), f"Уже существует {dest}. Установка остановлена.")
     require(not state.is_symlink(), "Папка состояния является ссылкой.")
-    paths = ("bin", "config", "desktop", "kitty", "fastfetch")
+    paths = ("bin", "config", "desktop", "kitty", "fastfetch", "full")
     for rel in paths:
         d = source / rel
         require(d.is_dir() and not d.is_symlink() and not any(f.is_symlink() for f in d.rglob("*")),
@@ -46,6 +46,13 @@ def install():
         stage.mkdir()
         for rel in paths:
             shutil.copytree(source / rel, conf if rel == "config" else stage / rel)
+        engine = source / "vendor/angelos"
+        for name in (".config/quickshell", ".config/niri", ".config/kitty", ".config/fastfetch",
+                     ".config/btop", ".config/foot", ".config/alacritty", ".local/bin",
+                     ".local/share/fonts", ".local/share/icons", "Pictures/AngelOS", "LICENSES"):
+            shutil.copytree(engine / name, stage / "engine" / name, symlinks=True)
+        for name in ("LICENSE","THIRD-PARTY.md"):
+            shutil.copyfile(engine / name,stage / "engine" / name)
         shutil.copyfile(source / "setup.py", stage / "setup.py")
         (stage / "bin/yomibana").chmod(0o700)
         for folder in (stage, conf):
@@ -61,7 +68,8 @@ def install():
         except BaseException:
             share.rename(stage)
             raise
-    print("Готово. Открыть в окне: ~/.local/bin/yomibana preview")
+    print("Yomibana Full в окне: ~/.local/bin/yomibana full-preview")
+    print("Standalone. Открыть в окне: ~/.local/bin/yomibana preview")
     print("Запустить со свободного TTY: ~/.local/bin/yomibana start")
 
 
@@ -79,6 +87,8 @@ def uninstall():
         shutil.move(str(state / "desktop.json"), backup / "desktop.json")
     shutil.move(str(share), backup / "share")
     cli.unlink()
+    if (home / ".local/share/yomibana-full").exists():
+        print("Профиль Full с личными файлами сохранён в ~/.local/share/yomibana-full")
 
 
 if __name__ == "__main__":

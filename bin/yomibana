@@ -37,7 +37,9 @@ def require_session():
 
 
 def main():
-    if cmd == "doctor":
+    if cmd in ("full", "full-preview", "full-check"):
+        execute("python3",str(base / "full/session.py"),cmd)
+    elif cmd == "doctor":
         subprocess.run(["niri", "validate", "-c", config / "niri.kdl"], check=True)
         for exe in ("niri", "qs", "kitty", "wpctl", "playerctl", "brightnessctl", "fastfetch",
                     "mako", "notify-send", "xdg-open", "swaylock", "pavucontrol", "zenity"):
@@ -94,7 +96,7 @@ def main():
     elif cmd == "uninstall":
         execute("python3", str(base / "setup.py"), "uninstall")
     else:
-        print("yomibana start | preview | doctor | menu | apps | widget | next | status | terminal | info")
+        print("yomibana full | full-preview | full-check | start | preview | doctor | menu | apps | widget | next | status | terminal | info")
         print("yomibana theme sakura|neko|eclipse   •   yomibana motion full|calm|off")
         print("yomibana lock | restart | uninstall")
 

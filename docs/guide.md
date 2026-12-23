@@ -11,7 +11,33 @@ sudo pacman -S --needed wireplumber pavucontrol brightnessctl playerctl mako lib
 
 Пакеты ставятся отдельно. Установщик не запрашивает права администратора, не включает системные службы и не меняет экран входа.
 
-## Запуск
+## Дополнительно для Full
+
+Для мультимедиа и инструментов панели установи недостающие пакеты. Если уже есть другой бэкенд Qt Multimedia, оставь его.
+
+```sh
+sudo pacman -S --needed qt6-multimedia qt6-multimedia-gstreamer pipewire wireplumber wl-clipboard cliphist grim slurp playerctl
+```
+
+`yomibana full-check` создаёт профиль и проверяет конфигурацию niri. `yomibana full-preview` открывает вложенный сеанс с полноценным меню питания. Для запуска из TTY используй `yomibana full`. Проверен вложенный сеанс. Работа оборудования, вход через TTY и дополнительные службы зависят от системы.
+
+Настройки Full хранятся в `~/.local/share/yomibana-full/.config`. Внутри Full этот путь выглядит как `~/.config`. Раскладки — US, RU и UA, переключение по Alt+Shift. Игра и автоматическая проверка обновлений оболочки изначально выключены. Установщик переносит конфигурации, шрифты, значки и оболочку. ISO, SDDM, драйверы и системные пакеты из исходного проекта не устанавливаются.
+
+## Обновление
+
+Выйди из Yomibana и в каталоге старого клона выполни следующие команды из обычного сеанса.
+
+```sh
+git pull --ff-only
+~/.local/bin/yomibana uninstall
+sh install.sh
+~/.local/bin/yomibana full-check
+~/.local/bin/yomibana full-preview
+```
+
+Удаление сохраняет резервную копию Standalone в `~/.local/state/yomibana/backup-*`. Для возврата к первому выпуску доступен [тег yomibana-standalone-v1](https://github.com/mays1r/Yomibana-Dotfiles/tree/yomibana-standalone-v1). Профиль Full вместе с документами сохраняется и повторно используется целиком. Чтобы создать чистый профиль с новой версией оболочки, после выхода переименуй каталог `~/.local/share/yomibana-full` и повтори `full-check`. Сохрани старый каталог до переноса личных файлов.
+
+## Запуск Standalone
 
 Скачай проект, распакуй и из его корня выполни следующие команды.
 
